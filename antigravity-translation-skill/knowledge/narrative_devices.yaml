@@ -1,0 +1,66 @@
+# knowledge/narrative_devices.yaml
+# Theo dõi và bảo toàn kỹ thuật kể chuyện trong bản dịch
+
+preservation_rules:
+
+  # === CHUYỂN ĐỔI ĐIỂM NHÌN (POV Shifts) ===
+  pov_shifts:
+    rule: "Khi bản gốc chuyển đổi giữa các nhóm nhân vật (VD: cảnh cảnh sát → cảnh tội phạm), bản dịch PHẢI giữ nguyên sự chuyển đổi đột ngột này. KHÔNG được thêm câu nối giải thích."
+    markers:
+      - "Scene break (dấu *** hoặc chuyển <h2>)"
+      - "Đổi địa điểm đột ngột"
+      - "Đổi nhóm nhân vật"
+    example: "Chương 1 TTH3: Xen kẽ giữa cuộc họp cảnh sát (Hướng Tiểu Viên, Du Tuấn) và cảnh lừa đảo đường phố (Vương Điêu, Bao Thần Tinh)"
+
+  # === DRAMATIC IRONY ===
+  dramatic_irony:
+    rule: "Khi người đọc biết nhiều hơn nhân vật (VD: biết ai là cảnh sát trong khi nhân vật không biết), bản dịch PHẢI giữ nguyên sự mơ hồ, KHÔNG ĐƯỢC tiết lộ sớm."
+    markers:
+      - "Nhân vật nói điều trái ngược sự thật"
+      - "Người đọc thấy hành động từ nhiều góc"
+    example: "Tiền Gia Đa (cảnh sát) bị lừa mất điện thoại → người đọc biết đây là cảnh sát nhưng kẻ lừa không biết"
+
+  # === CLIFFHANGER / HOOK CHUYỂN CẢNH ===
+  scene_transitions:
+    rule: "Giữ nguyên cấu trúc cliffhanger — câu cuối mỗi cảnh phải tạo tension hoặc tò mò. KHÔNG được 'san phẳng' bằng cách dịch nhạt đi."
+    markers:
+      - "Câu kết cảnh có dấu '...' (lửng)"
+      - "Câu hỏi tu từ cuối cảnh"
+      - "Thông tin bất ngờ ở câu cuối"
+    example: "'Tín hiệu điện thoại theo dõi đã biến mất...' → phải giữ nguyên tension"
+
+  # === FORESHADOWING / ÁM CHỈ TRƯỚC ===
+  foreshadowing:
+    rule: "Các chi tiết ám chỉ sự kiện tương lai PHẢI được dịch chính xác, giữ nguyên mức độ mơ hồ. KHÔNG được dịch rõ ràng hơn bản gốc."
+    tracking:
+      - "Ghi nhận các chi tiết foreshadowing đã gặp vào file này"
+      - "Khi dịch chương sau, tham chiếu lại để nhất quán"
+
+  # === PARALLEL STRUCTURE / CẤU TRÚC SONG SONG ===
+  parallel_structure:
+    rule: "Khi bản gốc dùng cấu trúc song song (VD: liệt kê vụ án, so sánh nhân vật), bản dịch PHẢI giữ nguyên cấu trúc song song tương đương."
+    example: |
+      Gốc: "Tiệm thứ nhất, không có. / Tiệm thứ hai, không có. / Bước ra khỏi tiệm thứ ba..."
+      Dịch: PHẢI giữ nguyên nhịp lặp "Tiệm thứ..., không có."
+
+  # === HUMOR / HÀI HƯỚC ===
+  humor:
+    rule: "Giọng hài hước, châm biếm PHẢI được bảo toàn. Nếu joke gốc dựa trên chơi chữ Trung → tìm cách chuyển tải hiệu ứng tương đương bằng tiếng Việt."
+    types:
+      - "Sarcasm/mỉa mai — giữ tone, có thể điều chỉnh từ ngữ cho Việt"
+      - "Absurd humor — giữ nguyên sự phi lý"
+      - "Character comedy — giữ đặc trưng nhân vật (VD: Đấu Thập Phương luôn mặt dày)"
+      - "Situational irony — giữ nguyên tình huống, dịch đúng phản ứng"
+
+  # === TIẾT TẤU VĂN BẢN (PACING) ===
+  pacing:
+    rule: "Nhịp câu trong bản dịch PHẢI khớp với nhịp câu bản gốc."
+    fast_pacing:
+      - "Cảnh hành động/đuổi bắt → câu ngắn, dứt khoát, ít phụ từ"
+      - "Đối thoại nhanh → câu hỏi-đáp gọn"
+    slow_pacing:
+      - "Cảnh nội tâm/suy tư → câu dài, uyển chuyển"
+      - "Miêu tả bối cảnh → văn phong tả cảnh, có thể dùng Hán Việt cho nhạc tính"
+    tension_building:
+      - "Cảnh hồi hộp → câu ngày càng ngắn dần"
+      - "Cảnh tiết lộ thông tin → nhịp chậm lại, trầm hơn"

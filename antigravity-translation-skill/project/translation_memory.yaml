@@ -1,0 +1,12 @@
+# project/translation_memory.yaml
+# Bộ nhớ dịch — lưu các cụm từ lặp lại (>=3 lần) đã dịch nhất quán.
+# Mục đích: đảm bảo consistency xuyên suốt toàn bộ dự án.
+# AI tự động cập nhật khi phát hiện recurring phrases.
+
+memory:
+  # Ví dụ template:
+  # - source: "pulled out his badge"
+  #   target: "rút thẻ cảnh sát"
+  #   frequency: 5
+  #   first_seen: "chapter_1"
+  #   locked: true

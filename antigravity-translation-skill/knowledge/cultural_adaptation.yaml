@@ -1,0 +1,102 @@
+# knowledge/cultural_adaptation.yaml
+# Bảng chuyển hóa văn hóa — ánh xạ cultural references từ tiếng Anh sang tương đương Việt.
+# AI PHẢI ưu tiên dịch theo hiệu ứng (effect-based), KHÔNG dịch literal.
+
+# === Nguyên tắc chuyển hóa ===
+adaptation_principles:
+  - rule: "effect_over_literal"
+    description: "Dịch theo hiệu ứng cảm xúc/giao tiếp, không phải từng chữ."
+    example_en: "It's not rocket science"
+    bad_vi: "Nó không phải khoa học tên lửa"
+    good_vi: "Có gì khó đâu" # hoặc "Dễ ợt mà"
+    
+  - rule: "cultural_equivalent"
+    description: "Khi có tương đương văn hóa Việt, ưu tiên dùng."
+    example_en: "Don't cry over spilled milk"
+    bad_vi: "Đừng khóc vì sữa đổ"
+    good_vi: "Gạo đã nấu thành cơm" # hoặc "Mất bò mới lo làm chuồng" tùy ngữ cảnh
+    
+  - rule: "keep_if_universal"
+    description: "Nếu reference phổ quát toàn cầu, giữ nguyên."
+    example: "Shakespeare, Einstein, Coca-Cola → giữ nguyên"
+    
+  - rule: "adapt_measurements"
+    description: "Không cần đổi đơn vị đo nếu ngữ cảnh là nước ngoài. Chỉ đổi nếu cần thiết cho hiểu biết."
+
+# === Bảng chuyển hóa phổ biến ===
+adaptations:
+  # Thành ngữ / Idioms
+  - category: "idioms"
+    entries:
+      - en: "Break the ice"
+        vi: "Phá vỡ sự ngại ngùng"
+        alt_vi: "Làm tan không khí"
+        context: "Social situation"
+      - en: "Bite the bullet"
+        vi: "Cắn răng chịu đựng"
+        context: "Enduring hardship"
+      - en: "Hit the nail on the head"
+        vi: "Nói trúng phóc"
+        alt_vi: "Đúng tim đen"
+        context: "Accuracy"
+      - en: "Burning the midnight oil"
+        vi: "Thức khuya cày bài"
+        alt_vi: "Đốt đèn đêm"
+        context: "Working late"
+      - en: "Once in a blue moon"
+        vi: "Ngàn năm có một"
+        alt_vi: "Hiếm lắm mới có"
+        context: "Rarity"
+      - en: "The elephant in the room"
+        vi: "Điều ai cũng biết nhưng không ai dám nói"
+        alt_vi: "Chuyện hiển nhiên mà cố lờ đi"
+        context: "Obvious unaddressed issue"
+      - en: "Skeleton in the closet"
+        vi: "Bí mật đen tối"
+        alt_vi: "Chuyện giấu kín"
+        context: "Hidden secrets"
+      - en: "A wolf in sheep's clothing"
+        vi: "Miệng nam mô bụng một bồ dao găm"
+        alt_vi: "Khẩu phật tâm xà"
+        context: "Deception"
+
+  # Tục lệ / Customs
+  - category: "customs_gestures"
+    entries:
+      - en: "shrug (shoulders)"
+        vi: "nhún vai"
+        notes: "Người Việt ít nhún vai nhưng độc giả hiểu. Giữ nguyên."
+      - en: "wink"
+        vi: "nháy mắt"
+        notes: "Giữ nguyên, phổ quát."
+      - en: "nod"
+        vi: "gật đầu"
+      - en: "shake hands"
+        vi: "bắt tay"
+      - en: "gave him the finger"
+        vi: "giơ ngón giữa"
+        alt_vi: "giơ tay ra dấu tục tĩu"
+
+  # Chửi thề / Profanity (graduated levels)
+  - category: "profanity_mapping"
+    notes: "Ánh xạ mức độ, KHÔNG dịch literal. KHÔNG ĐƯỢC giảm bậc — dịch đúng mức độ bản gốc."
+    policy: "DỊCH THẲNG, DỊCH ĐỦ, DỊCH ĐÚNG TÔNG. Đây là tiểu thuyết, không phải văn bản công sở. Người đọc cần cảm nhận đúng bản chất nhân vật."
+    entries:
+      - level: "mild"
+        en_examples: ["damn", "crap", "hell"]
+        vi_options: ["chết tiệt", "mẹ kiếp", "quái thật", "khỉ thật"]
+      - level: "medium"
+        en_examples: ["shit", "bastard", "asshole", "son of a bitch"]
+        vi_options: ["đồ khốn", "thằng chó", "đồ chó", "con chó", "đ. mẹ"]
+      - level: "strong"
+        en_examples: ["fuck", "motherfucker", "fucking"]
+        vi_options: ["đụ", "đ.m mày", "mẹ mày", "đồ chó đẻ", "địt"]
+        notes: "DỊCH ĐÚNG MỨC ĐỘ, KHÔNG GIẢM. Không dùng dấu sao (***) để che. Không né tránh."
+      - level: "mild_exclamation"
+        en_examples: ["oh my god", "jesus", "for god's sake"]
+        vi_options: ["trời ơi", "lạy chúa", "trời đất ơi", "ối giời ơi"]
+      - level: "slang_street"
+        en_examples: ["homie", "bro", "dawg", "man"]
+        vi_options: ["ông anh", "thằng", "bọn", "anh em"]
+        notes: "Dùng tiếng lóng Việt tương đương. Không dùng từ sạch sẽ thay thế."
+

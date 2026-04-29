@@ -1,0 +1,121 @@
+# knowledge/han_viet_rules.yaml
+# Quy tắc chuyển đổi Hán Việt cho dịch Trung → Việt
+# Module này là BẮT BUỘC khi source language = Chinese
+
+han_viet_conversion:
+
+  # === NGUYÊN TẮC TỔNG QUÁT ===
+  general_principles:
+    - rule: "Tên người → 100% Hán Việt"
+      examples:
+        - original: "斗十方"
+          han_viet: "Đấu Thập Phương"
+        - original: "向小园"
+          han_viet: "Hướng Tiểu Viên"
+        - original: "杜俊"
+          han_viet: "Du Tuấn"
+      notes: "Tên người Trung Quốc LUÔN chuyển Hán Việt. Không phiên âm pinyin, không để nguyên chữ Hán."
+
+    - rule: "Địa danh Trung Quốc → Hán Việt"
+      examples:
+        - original: "中州"
+          han_viet: "Trung Châu"
+        - original: "金河区"
+          han_viet: "Quận Kim Hà"
+        - original: "月山监狱"
+          han_viet: "Nhà tù Nguyệt Sơn"
+      notes: "Địa danh nội bộ truyện (hư cấu hoặc Trung Quốc) → Hán Việt."
+
+    - rule: "Tên quốc tế → Giữ nguyên"
+      examples:
+        - original: "希尔顿" 
+          keep_as: "Hilton"
+        - original: "华为"
+          keep_as: "Huawei"
+        - original: "Cartier"
+          keep_as: "Cartier"
+      notes: "Tên thương hiệu quốc tế, tên nước ngoài → giữ nguyên hoặc phiên âm thông dụng."
+
+    - rule: "Chức danh → Hán Việt hoặc thuần Việt tùy context"
+      examples:
+        - original: "副局长"
+          formal: "Phó Giám đốc Sở"
+          informal: "Phó Giám đốc"
+        - original: "主任"
+          formal: "Chủ nhiệm"
+        - original: "组长"
+          formal: "Tổ trưởng"
+        - original: "监管辅警"
+          translated: "Phụ cảnh giám quản"
+          alt: "Cảnh sát hỗ trợ"
+      notes: "Chức danh trong công an/tư pháp → dùng từ tương đương hệ thống Việt Nam. Chức danh giang hồ → dịch thoáng."
+
+  # === HÁN VIỆT VS THUẦN VIỆT ===
+  when_to_use:
+    han_viet_preferred:
+      - "Tên riêng (người, nơi)"
+      - "Thuật ngữ chuyên ngành pháp lý/cảnh sát (刑事侦查 → Trinh sát hình sự)"
+      - "Thành ngữ cổ điển có tương đương phổ biến (大道不盗 → Đại đạo bất đạo)"
+      - "Tiêu đề chương/phần khi có tính văn chương"
+      - "Danh xưng tôn giáo/triết học (关二爷 → Quan Nhị Gia)"
+
+    thuan_viet_preferred:
+      - "Khẩu ngữ hàng ngày (吃饭 → ăn cơm, KHÔNG dùng 'thực phạn')"
+      - "Đối thoại thông thường giữa bạn bè"
+      - "Miêu tả hành động đời thường"
+      - "Chửi tục, tiếng lóng (dùng lóng Việt tương đương)"
+      - "Giọng kể chuyện tự nhiên (narrator voice)"
+
+    mixed_context:
+      - situation: "Nhân vật nói chuyện có trình độ"
+        rule: "Xen kẽ Hán Việt + thuần Việt tự nhiên. VD: 'Đây chính là sự khác biệt giữa điều tra kinh tế và điều tra hình sự' — dùng Hán Việt cho thuật ngữ."
+      - situation: "Giang hồ nói chuyện"
+        rule: "Thuần Việt + lóng đường phố. HV chỉ khi dùng biệt hiệu giang hồ (Bát đại lừa, Phong Mã Yến Tước)."
+      - situation: "Narrative miêu tả cảnh/tâm lý"
+        rule: "Pha trộn linh hoạt. Câu văn hay → có thể dùng HV cho nhạc tính (VD: 'khuynh gia bại sản', 'nhà tan cửa nát')."
+
+  # === XỬ LÝ ĐẶC BIỆT ===
+  special_cases:
+
+    # Thành ngữ 4 chữ (四字成语)
+    chengyu:
+      - rule: "Nếu có thành ngữ/tục ngữ Việt tương đương → dùng VN"
+        example:
+          original: "杀鸡给猴看"
+          vi_equivalent: "Giết gà dọa khỉ"
+      - rule: "Nếu Hán Việt phổ biến và hay → giữ Hán Việt"
+        example:
+          original: "倾家荡产"
+          han_viet: "Khuynh gia bại sản"
+      - rule: "Nếu HV quá xa lạ → dịch ý"
+        example:
+          original: "骑虎难下"
+          vi_natural: "Cưỡi hổ khó xuống" 
+          alt: "Đã leo lên lưng cọp thì không thể nhảy xuống"
+
+    # Chơi chữ đồng âm (谐音)
+    homophones:
+      - rule: "Giải thích trong bản dịch nếu plot-critical"
+        example:
+          original: "师佳迪 → 是假的 (là giả)"
+          translated: "Sư Giai Địch → đọc chệch là 'Thị Giả Đích' (là giả đấy)"
+          notes: "Chơi chữ này quan trọng cho cốt truyện → PHẢI giữ lại và giải thích trong text."
+      - rule: "Bỏ qua nếu chỉ là hài hước phụ và không ảnh hưởng plot"
+
+    # Đơn vị đo lường và tiền tệ
+    units:
+      - rule: "Giữ nguyên đơn vị Trung Quốc"
+        examples:
+          - "万 → vạn (không chuyển thành 10.000)"
+          - "元/块 → tệ / đồng"
+          - "公里 → cây số / km"
+          - "斤 → cân (giữ nguyên, không đổi sang kg)"
+
+    # Từ xưng hô trong tiếng Trung
+    chinese_pronouns:
+      - original: "你/您"
+        rule: "Xác định quan hệ → chọn xưng hô Việt phù hợp. 您 thường = kính ngữ."
+      - original: "我们/咱们"
+        rule: "我们 = chúng tôi (exclusion) hoặc chúng ta (inclusion). 咱们 = chúng ta (luôn inclusion)."
+      - original: "他/她/它"
+        rule: "KHÔNG dịch máy móc 'anh ấy/cô ấy'. Dùng tên hoặc xưng hô phù hợp quan hệ."

@@ -1,0 +1,29 @@
+# knowledge/aliases.yaml
+# Biệt danh của các nhân vật.
+# CRITICAL: Mỗi biệt danh CHỈ CÓ MỘT cách dịch duy nhất (canonical_vi).
+# Khi locked = true, TUYỆT ĐỐI cấm dùng bất kỳ biến thể nào khác.
+# forbidden_alternatives liệt kê các cách dịch PHẢI TRÁNH để ngăn AI tự ý đổi.
+
+aliases:
+  - entity_id: "John Doe"
+    alias_en: "The Ghost"
+    canonical_vi: "Bóng Ma"  # ĐÂY là cách dịch duy nhất được phép
+    locked: true
+    forbidden_alternatives: ["Hồn Ma", "Ma", "Bóng Đêm"]  # CẤM dùng các từ này
+    context: "Giang hồ gọi"
+    first_seen: "chapter_1"
+
+# === HƯỚNG DẪN THÊM BIỆT DANH MỚI ===
+# Khi phát hiện biệt danh mới trong quá trình dịch:
+# 1. Xác định canonical_vi (cách dịch tốt nhất, dùng xuyên suốt)
+# 2. Liệt kê forbidden_alternatives (các cách dịch có thể nghĩ đến nhưng KHÔNG được dùng)
+# 3. Set locked: true
+# 4. Ghi first_seen để tracking
+# VÍ DỤ:
+#   - entity_id: "Kim"
+#     alias_en: "Limping Kim"
+#     canonical_vi: "Kim Què"
+#     locked: true
+#     forbidden_alternatives: ["Kim Thọt", "Kim Cụt", "Kim Khập Khiễng"]
+#     context: "Biệt danh vì Kim bị thương chân"
+#     first_seen: "chapter_2"

@@ -1,0 +1,85 @@
+# knowledge/chinese_wordplay.yaml
+# Xử lý chơi chữ, điển cố, và kỹ thuật ngôn ngữ đặc thù tiếng Trung
+
+wordplay_handling:
+
+  # === CHƠI CHỮ ĐỒNG ÂM (谐音 xiéyīn) ===
+  homophone_puns:
+    strategy: |
+      1. Xác định chơi chữ có quan trọng cho cốt truyện không?
+      2. Nếu CÓ (plot-critical): PHẢI giữ lại + giải thích trong bản dịch
+      3. Nếu KHÔNG (chỉ vui): Có thể dịch ý hoặc tìm chơi chữ Việt tương đương
+    examples:
+      - original: "师佳迪 (Shī Jiā Dí)"
+        homophone: "是假的 (Shì Jiǎ De) = là giả đấy"
+        plot_critical: true
+        translation: "Sư Giai Địch — đọc chệch đi nghĩa là 'Thị Giả Đích' (là giả đấy)"
+        notes: "Tên giả trong thông báo tìm người → chơi chữ để ám chỉ toàn bộ là bịa đặt."
+
+  # === ĐIỂN CỐ / ALLUSION (典故) ===
+  allusions:
+    strategy: |
+      1. Điển cố phổ biến trong văn hóa Việt → dịch thẳng Hán Việt
+      2. Điển cố ít biết → dịch ý + chú thích nhẹ trong văn bản
+      3. Điển cố Trung Quốc có tương đương Việt → dùng bản Việt
+    examples:
+      - original: "关二爷 (Quan Nhị Gia)"
+        translation: "Quan Nhị Gia"
+        notes: "Quan Vân Trường — phổ biến trong văn hóa Việt. Giữ nguyên Hán Việt."
+      - original: "卧虎藏龙"
+        translation: "Ngọa Hổ Tàng Long"
+        notes: "Thành ngữ quen thuộc. Giữ Hán Việt."
+
+  # === THÀNH NGỮ GIANG HỒ (江湖黑话) ===
+  underworld_slang:
+    strategy: |
+      1. Thuật ngữ giang hồ Trung Quốc → dịch Hán Việt + giải thích context lần đầu
+      2. Lần sau → chỉ dùng bản Hán Việt (đã quen)
+      3. Nếu có lóng Việt tương đương → ưu tiên lóng Việt
+    examples:
+      - original: "风马燕雀金评彩挂"
+        han_viet: "Phong Mã Yến Tước Kim Bình Thái Quải"
+        notes: "Bát đại lừa — giữ Hán Việt vì đây là thuật ngữ cốt lõi của truyện."
+      - original: "讲口"
+        han_viet: "Giảng khẩu"
+        notes: "Lời rao hàng rong — dùng Hán Việt, giải thích lần đầu."
+      - original: "韭菜"
+        meaning: "Người bị lừa lặp đi lặp lại"
+        vi_equivalent: "Hẹ / Rau hẹ"
+        notes: "Tiếng lóng mạng. 割韭菜 = cắt hẹ = thu hoạch (lừa đảo)."
+
+  # === CÂU ĐỐI / THƠ CA (对联/诗词) ===
+  poetry_couplets:
+    strategy: |
+      1. Giữ nhịp điệu và vần nếu có thể
+      2. Ưu tiên Hán Việt cho câu đối cổ
+      3. Thơ tự do → dịch ý nhưng giữ nhịp
+    example:
+      original: "大象有形，真相难寻"
+      translation: "Đại tượng hữu hình, chân tướng khó tìm"
+      notes: "Tiêu đề chương — giữ nhịp 4-4, Hán Việt cho trang trọng."
+
+  # === SỐ ĐẶC BIỆT / MÃ TRUYỆN (数字暗语) ===
+  number_codes:
+    strategy: |
+      1. Mã vụ án (1·30, 6·12) → giữ nguyên format
+      2. Số lặp có ý nghĩa (666 = may mắn) → giải thích nếu cần
+      3. Số trong thông báo giả (66 tuổi, 1.66m, 6/6) → giữ nguyên, chơi chữ đã rõ
+    examples:
+      - original: "六十六岁, 一米六六, 六月六号"
+        translation: "sáu mươi sáu tuổi, cao một mét sáu sáu, bỏ đi ngày 6 tháng 6"
+        notes: "Chuỗi số 6 lặp = mã liên lạc bí mật. Context đã giải thích trong truyện."
+
+  # === TỪ TIẾNG LÓNG INTERNET / ĐỜI THƯỜNG (网络用语) ===
+  internet_slang:
+    strategy: |
+      1. Tìm tiếng lóng Việt tương đương (ưu tiên)
+      2. Nếu không có → dịch ý + giữ tone
+    examples:
+      - original: "智商税"
+        vi_slang: "thuế ngu"
+        notes: "Tiếng lóng phổ biến, có tương đương hoàn hảo."
+      - original: "脑残税"
+        vi_slang: "thuế não tàn"
+      - original: "翻车"
+        vi_slang: "lật kèo / đổ bể"

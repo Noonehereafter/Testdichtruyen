@@ -1,0 +1,23 @@
+# project/file_manifest.yaml
+# Danh sách tất cả các file nguồn và trạng thái xử lý
+files:
+  - path: "Text/part0005.xhtml"
+    type: "xhtml"
+    translated_path: "Translated/Text/part0005.xhtml"
+    status: "untouched"
+  - path: "Text/part0006.xhtml"
+    type: "xhtml"
+    translated_path: "Translated/Text/part0006.xhtml"
+    status: "untouched"
+  - path: "Text/part0007.xhtml"
+    type: "xhtml"
+    translated_path: "Translated/Text/part0007.xhtml"
+    status: "untouched"
+  - path: "Text/part0008.xhtml"
+    type: "xhtml"
+    translated_path: "Translated/Text/part0008.xhtml"
+    status: "untouched"
+  - path: "Text/part0009.xhtml"
+    type: "xhtml"
+    translated_path: "Translated/Text/part0009.xhtml"
+    status: "untouched"

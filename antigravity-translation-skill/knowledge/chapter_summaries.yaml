@@ -1,0 +1,30 @@
+# knowledge/chapter_summaries.yaml
+# Tóm tắt ngữ cảnh mỗi chương đã dịch — để AI nối mạch và giữ continuity.
+# AI PHẢI cập nhật file này SAU KHI dịch xong mỗi chương.
+
+# === CẤU TRÚC MẪU ===
+# Khi dịch xong mỗi chương, ghi lại:
+# - chapter: tên/số chương
+# - ending_situation: tình huống kết thúc (ai đang ở đâu, đang làm gì)
+# - active_characters: nhân vật chính xuất hiện
+# - active_register: register chủ đạo
+# - emotional_tone: tông cảm xúc cuối chương
+# - cliffhanger: nếu có, mô tả ngắn
+# - plot_threads: các sợi dây cốt truyện đang mở
+# - new_entities: nhân vật/địa danh mới xuất hiện
+# - key_events: sự kiện quan trọng
+
+chapter_summaries: []
+# AI sẽ populate file này khi dịch xong mỗi chương.
+# VÍ DỤ:
+#   - chapter: "chapter_01"
+#     ending_situation: "Đấu Thập Phương đang ở quán trà, vừa phát hiện vụ lừa đảo"
+#     active_characters: ["Đấu Thập Phương", "Vương Điêu", "Bao Thần Tinh"]
+#     active_register: "street_underworld"
+#     emotional_tone: "Căng thẳng, hài hước đen"
+#     cliffhanger: "Tiền Gia Đa phát hiện mất điện thoại"
+#     plot_threads:
+#       - "Vụ lừa đảo đường phố"
+#       - "Cuộc họp cảnh sát về vụ 1·30"
+#     new_entities: ["Tiền Gia Đa", "Hướng Tiểu Viên"]
+#     key_events: ["Đấu Thập Phương lừa Tiền Gia Đa"]

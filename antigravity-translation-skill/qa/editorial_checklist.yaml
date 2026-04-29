@@ -1,0 +1,63 @@
+# qa/editorial_checklist.yaml
+# 15-điểm kiểm tra biên tập — chạy trong Phase 3 (Refine)
+
+checklist:
+  - id: ed_01
+    check: "Đọc lại toàn bộ output như độc giả, không như dịch giả."
+    action: "Đánh dấu mọi chỗ vấp."
+
+  - id: ed_02
+    check: "Kiểm tra mọi cặp xưng hô có nhất quán trong scene."
+    action: "Tham chiếu honorifics.yaml."
+
+  - id: ed_03
+    check: "Kiểm tra register có đúng cho bối cảnh scene."
+    action: "Tham chiếu register_rules.yaml."
+
+  - id: ed_04
+    check: "Quét 'đã/sẽ/đang' thừa."
+    action: "Bỏ khi ngữ cảnh đã rõ thời điểm."
+
+  - id: ed_05
+    check: "Quét cấu trúc calque (Bởi vì...cho nên, Mặc dù...nhưng mà)."
+    action: "Rút gọn hoặc viết lại."
+
+  - id: ed_06
+    check: "Quét thụ động phi tự nhiên (được/bị + bởi)."
+    action: "Chuyển chủ động nếu tự nhiên hơn."
+
+  - id: ed_07
+    check: "Quét lặp chủ ngữ thừa."
+    action: "Lược bỏ chủ ngữ ở câu 2, 3 cùng chủ thể."
+
+  - id: ed_08
+    check: "Kiểm tra nhịp văn: câu dài/ngắn xen kẽ."
+    action: "Không 3+ câu cùng độ dài liên tiếp."
+
+  - id: ed_09
+    check: "Kiểm tra particles cuối câu phù hợp register."
+    action: "Tham chiếu particles.yaml."
+
+  - id: ed_10
+    check: "Kiểm tra classifiers chính xác."
+    action: "Tham chiếu classifiers.yaml."
+
+  - id: ed_11
+    check: "Kiểm tra thành ngữ/idiom đã được bản địa hóa."
+    action: "Tham chiếu cultural_adaptation.yaml, idioms.yaml."
+
+  - id: ed_12
+    check: "Kiểm tra profanity đúng mức độ."
+    action: "Tham chiếu cultural_adaptation.yaml mục profanity_mapping."
+
+  - id: ed_13
+    check: "Kiểm tra emotional impact: buồn=buồn, vui=vui, căng thẳng=căng thẳng."
+    action: "So sánh cảm xúc gốc vs. dịch. Sửa nếu giảm."
+
+  - id: ed_14
+    check: "Kiểm tra 'một cách [adj]' thừa."
+    action: "Thay bằng trạng từ trực tiếp."
+
+  - id: ed_15
+    check: "Đọc lại lần cuối: không còn chỗ nào nghe 'lạ tai'?"
+    action: "Final pass — sửa mọi chỗ còn vấp."

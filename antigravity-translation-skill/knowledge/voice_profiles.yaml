@@ -1,0 +1,30 @@
+# knowledge/voice_profiles.yaml
+# Hồ sơ giọng điệu nhân vật — MỖI nhân vật PHẢI có giọng nói RIÊNG BIỆT.
+# Khi phát hiện nhân vật mới, AI PHẢI tự tạo profile dựa trên phân tích văn bản.
+
+# === HƯỚNG DẪN TẠO PROFILE MỚI ===
+# Khi phân tích (Phase 1), với mỗi nhân vật xuất hiện:
+# 1. Xác định personality → ảnh hưởng từ vựng & nhịp câu
+# 2. Xác định social_class → ảnh hưởng register mặc định
+# 3. Xác định relationships → ảnh hưởng xưng hô (tham chiếu honorifics.yaml)
+# 4. Xác định emotional_range → ảnh hưởng particles & ngữ khí
+# 5. Xác định slang_type → loại tiếng lóng sử dụng
+# 6. GHI VÀO FILE NÀY trước khi dịch
+
+# === CẤU TRÚC MẪU ===
+profiles:
+  - entity_id: "陈春花"
+    speech_rhythm: "Điềm tĩnh, sâu sắc, nhịp điệu chậm rãi nhưng chắc chắn."
+    vocabulary_level: "Cao, sử dụng nhiều thuật ngữ quản trị và triết học nhưng giải thích dễ hiểu."
+    slang_type: "Không"
+    typical_particles: "Nhé, vậy, chính là."
+    register_default: "Trang trọng, trí tuệ, truyền cảm hứng."
+    emotional_range: "Điềm đạm, chân thành, nhiệt huyết."
+
+# === QUY TẮC PHÂN BIỆT GIỌNG ===
+differentiation_rules:
+  - rule: "Mỗi nhân vật PHẢI khác nhau ít nhất 3/6 chiều: rhythm, vocabulary, slang, particles, register, emotional_range"
+  - rule: "Trong cùng một cảnh hội thoại, người đọc PHẢI phân biệt được ai đang nói CHỈ DỰA VÀO giọng văn, không cần dialogue tag"
+  - rule: "Nhân vật thô lỗ KHÔNG BAO GIỜ dùng kính ngữ (trừ khi đang giả vờ)"
+  - rule: "Nhân vật trí thức KHÔNG BAO GIỜ dùng lóng đường phố (trừ khi cố ý hạ mình)"
+  - rule: "Particles cuối câu là DẤU HIỆU mạnh nhất để phân biệt giọng — mỗi nhân vật có set particles riêng"

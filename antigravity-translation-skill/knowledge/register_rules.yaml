@@ -1,0 +1,81 @@
+# knowledge/register_rules.yaml
+# Quy tắc chuyển register (ngữ vực) — xác định khi nào và cách nào nhân vật thay đổi cách nói.
+# AI PHẢI theo dõi register transitions trong suốt một scene/chapter.
+
+register_definitions:
+  formal_professional:
+    description: "Môi trường công sở, phòng họp, tòa án, đồn cảnh sát (khi làm việc)."
+    pronoun_style: "tôi/anh/chị/ông/bà + chức danh"
+    sentence_style: "Câu đầy đủ, ít viết tắt, ít tiếng lóng."
+    particles: ["ạ", "thưa"]
+    forbidden: ["mày/tao", tiếng lóng đường phố, chửi thề]
+    
+  casual_friendly:
+    description: "Đồng nghiệp thân ngoài giờ, bạn bè, quán nhậu."
+    pronoun_style: "tao/mày hoặc tên riêng, tùy độ thân"
+    sentence_style: "Câu ngắn, bỏ chủ ngữ, tiếng lóng OK."
+    particles: ["nhé", "nhỉ", "nha", "hả"]
+    forbidden: ["thưa", quá trang trọng]
+
+  intimate_romantic:
+    description: "Người yêu, vợ chồng, quan hệ tình cảm."
+    pronoun_style: "anh/em hoặc tên gọi thân mật"
+    sentence_style: "Nhẹ nhàng, ấm áp, có thể nũng nịu."
+    particles: ["nhé", "nha", "à", "đi"]
+    forbidden: ["tao/mày", quá nghiêm túc]
+
+  street_underworld:
+    description: "Giang hồ, tội phạm, đường phố."
+    pronoun_style: "tao/mày/bọn mày, biệt danh"
+    sentence_style: "Thô, trực tiếp, đe dọa. Tiếng lóng giang hồ."
+    particles: ["hả", "đi", "ngay"]
+    forbidden: ["ạ", "thưa", lịch sự quá mức]
+
+  interrogation:
+    description: "Thẩm vấn, hỏi cung — cảnh sát hỏi nghi phạm."
+    pronoun_style: "Cảnh sát: tôi/anh. Nghi phạm: tôi (sợ) hoặc tao (ngoan cố)"
+    sentence_style: "Câu hỏi ngắn, dồn dập. Câu trả lời có thể do dự."
+    particles: ["hả", "đi", "ngay", "à"]
+    forbidden: ["nhé", "nhỉ", quá thân mật]
+
+  narrative_descriptive:
+    description: "Giọng kể chuyện, mô tả cảnh/tâm lý."
+    pronoun_style: "Hắn/y/nàng/gã/thị/hắn ta — tùy giọng kể"
+    sentence_style: "Câu dài, uyển chuyển cho miêu tả. Câu ngắn cho hành động."
+    particles: []
+    forbidden: [xưng hô ngôi 1/2 trừ khi là nhân vật POV]
+
+  internal_monologue:
+    description: "Độc thoại nội tâm, suy nghĩ của nhân vật."
+    pronoun_style: "Tùy nhân vật: mình/ta/tôi"
+    sentence_style: "Có thể dùng câu hỏi tu từ, câu bỏ lửng, dòng ý thức."
+    particles: ["nhỉ", "sao", "ư"]
+    forbidden: []
+
+# Quy tắc chuyển register trong cùng một scene:
+register_transitions:
+  - trigger: "Cuộc trò chuyện công việc chuyển sang đùa giỡn"
+    from: "formal_professional"
+    to: "casual_friendly"
+    signal_words_en: ["off the record", "between us", "relax", "just kidding"]
+    pronoun_shift: "Có thể chuyển từ tôi/anh sang tao/mày nếu đủ thân"
+    notes: "Chuyển từ từ, không đột ngột. Có thể qua câu chuyển tiếp."
+
+  - trigger: "Bạn bè gặp sếp"
+    from: "casual_friendly"
+    to: "formal_professional"
+    signal_words_en: ["sir", "ma'am", "chief", "boss"]
+    pronoun_shift: "Quay lại tôi/anh/chị hoặc thêm chức danh"
+
+  - trigger: "Cảnh sát vào quán bar sau giờ làm"
+    from: "formal_professional"
+    to: "casual_friendly"
+    signal_words_en: ["let's grab a drink", "after hours", "off duty"]
+    pronoun_shift: "Bỏ chức danh, chuyển sang tên gọi hoặc tao/mày"
+
+  - trigger: "Tình huống nguy hiểm đột ngột"
+    from: "any"
+    to: "imperative_urgent"
+    signal_words_en: ["watch out", "get down", "run", "behind you"]
+    pronoun_shift: "Bỏ hết lịch sự, ra lệnh trực tiếp"
+    notes: "Trong tình huống nguy hiểm, mọi register đều có thể phá vỡ."

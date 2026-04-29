@@ -1,0 +1,15 @@
+# project/continuation_log.yaml
+# Ghi nhận trạng thái khi token bị đứt gãy để nối mạch chính xác.
+# UPGRADED: Thêm semantic context, active speakers, current register.
+
+last_interruption:
+  file: ""
+  last_exact_tail: "" # 30 ký tự cuối đã xuất ra
+  semantic_context: "" # Tóm tắt ngữ cảnh đang diễn ra
+  active_speakers: [] # Nhân vật đang nói/hành động
+  current_register: "" # Register hiện tại
+  current_tone: "" # Tone cảm xúc hiện tại
+  pending_knowledge_updates: [] # Entries mới phát hiện chưa kịp ghi
+  status: "idle" # [idle, broken_continue]
+  resume_mode: "exact_append"
+  source_line_number: null # Dòng cuối trong file gốc đã dịch

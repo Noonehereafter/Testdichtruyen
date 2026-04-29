@@ -1,0 +1,73 @@
+# knowledge/idioms.yaml
+# Thành ngữ, tục ngữ, tiếng lóng — ĐA NGÔN NGỮ NGUỒN.
+# Dịch theo HIỆU ỨNG, không dịch từng chữ.
+
+# === QUY TẮC ===
+# 1. Nếu có thành ngữ/tục ngữ Việt tương đương → dùng bản Việt
+# 2. Nếu Hán Việt phổ biến và hay → giữ Hán Việt
+# 3. Nếu không có tương đương → dịch ý, giữ hiệu ứng
+# 4. TUYỆT ĐỐI cấm dịch literal (từng chữ) thành ngữ
+
+idioms:
+  # === TIẾNG ANH ===
+  - source_language: "English"
+    original: "Piece of cake"
+    vietnamese: "Dễ như ăn kẹo"
+    notes: "Dịch theo hiệu ứng, không dịch từng chữ."
+
+  # === TIẾNG TRUNG — Thành ngữ 4 chữ (成语) ===
+  - source_language: "Chinese"
+    original: "倾家荡产"
+    pinyin: "qīng jiā dàng chǎn"
+    han_viet: "Khuynh gia bại sản"
+    vietnamese: "Khuynh gia bại sản"
+    notes: "Hán Việt phổ biến trong tiếng Việt — giữ nguyên."
+
+  - source_language: "Chinese"
+    original: "卧虎藏龙"
+    pinyin: "wò hǔ cáng lóng"
+    han_viet: "Ngọa Hổ Tàng Long"
+    vietnamese: "Ngọa Hổ Tàng Long"
+    notes: "Thành ngữ rất phổ biến — giữ Hán Việt."
+
+  - source_language: "Chinese"
+    original: "杀鸡给猴看"
+    pinyin: "shā jī gěi hóu kàn"
+    vietnamese: "Giết gà dọa khỉ"
+    notes: "Có tương đương Việt — dùng bản Việt."
+
+  # === TIẾNG TRUNG — Tục ngữ / Cách nói ===
+  - source_language: "Chinese"
+    original: "割韭菜"
+    pinyin: "gē jiǔ cài"
+    literal: "Cắt hẹ"
+    vietnamese: "Cắt hẹ / Thu hoạch"
+    context: "Tiếng lóng mạng — lừa đảo lặp đi lặp lại cùng nhóm nạn nhân."
+    notes: "Giữ ẩn dụ 'hẹ' vì tiếng Việt cũng hiểu được hình ảnh 'cắt xong lại mọc'."
+
+  - source_language: "Chinese"
+    original: "兵来将挡，水来土掩"
+    vietnamese: "Binh đến tướng đỡ, nước đến đất ngăn"
+    notes: "Thành ngữ cổ — Hán Việt đọc tự nhiên."
+
+  - source_language: "Chinese"
+    original: "做人留一线，日后好相见"
+    vietnamese: "Làm người chừa một lối, sau này dễ gặp nhau"
+    notes: "Tục ngữ giang hồ — dịch ý, giữ nhịp 7 chữ."
+
+  # === TIẾNG TRUNG — Tiếng lóng hiện đại ===
+  - source_language: "Chinese"
+    original: "智商税"
+    vietnamese: "Thuế ngu"
+    notes: "Tiếng lóng mạng — có tương đương Việt hoàn hảo."
+
+  - source_language: "Chinese"
+    original: "脑残税"
+    vietnamese: "Thuế não tàn"
+    notes: "Nặng hơn 智商税 — giữ tông."
+
+  - source_language: "Chinese"
+    original: "大道不盗，大骗不骗"
+    vietnamese: "Đại đạo bất đạo, đại phừa bất phừa"
+    alt: "Kẻ trộm lớn không trộm, kẻ lừa lớn không lừa"
+    notes: "Triết lý giang hồ — dùng Hán Việt + giải thích nếu lần đầu xuất hiện."

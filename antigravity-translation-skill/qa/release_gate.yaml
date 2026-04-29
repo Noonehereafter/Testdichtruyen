@@ -1,0 +1,26 @@
+# qa/release_gate.yaml
+# Cổng phát hành. Bản dịch chỉ được xuất ra nếu MỌI điều kiện là true.
+
+gate:
+  structure_ok: false              # Lớp 1: Cấu trúc HTML/MD
+  entity_ok: false                 # Lớp 2: Danh tính nhân vật
+  honorific_ok: false              # Lớp 3: Xưng hô
+  terminology_ok: false            # Lớp 4: Thuật ngữ
+  style_ok: false                  # Lớp 5: Văn phong/giọng điệu
+  fidelity_ok: false               # Lớp 6: Trung thực nội dung
+  completion_ok: false             # Lớp 7: Hoàn thiện
+  rhythm_ok: false                 # Lớp 8: Nhịp văn
+  register_ok: false               # Lớp 9: Ngữ vực
+  anti_translationese_ok: false    # Lớp 10: Không có mùi dịch
+  zero_foreign_ok: false           # Lớp 11: Không sót từ ngoại ngữ
+  completeness_ok: false           # Lớp 12: Đủ dòng, không thiếu
+  alias_consistency_ok: false      # Lớp 13: Biệt danh nhất quán
+  multi_speaker_ok: false          # Lớp 14: Hội thoại đa nhân vật
+  han_viet_ok: false               # Lớp 15: Hán Việt đúng chuẩn (Trung→Việt)
+  narrative_ok: false              # Lớp 16: Giữ nguyên kỹ thuật kể chuyện
+  source_clean_ok: false           # Lớp 17: Không sót ngôn ngữ gốc
+  cultural_ref_ok: false           # Lớp 18: Điển cố xử lý đúng
+
+minimum_score: 85
+current_score: 0
+max_fix_iterations: 2

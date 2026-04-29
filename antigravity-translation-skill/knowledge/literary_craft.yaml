@@ -1,0 +1,220 @@
+# knowledge/literary_craft.yaml
+# Kỹ thuật văn chương — hướng dẫn dịch các lớp ngầm phức tạp.
+# Đây là "tư duy của dịch giả lão thành" được hệ thống hóa.
+# AI PHẢI tham chiếu file này khi gặp các tình huống phức tạp.
+
+# ================================================================
+# === PHẦN 1: SUBTEXT — LỚP NGẦM BÊN DƯỚI VĂN BẢN ===
+# ================================================================
+subtext_handling:
+  definition: |
+    Subtext = Khoảng cách giữa điều nhân vật NÓI và điều nhân vật MUỐN NÓI.
+    Bản dịch phải bảo toàn CHÍNH XÁC khoảng cách này — không được thu hẹp (quá rõ ràng) 
+    cũng không được mở rộng (quá tối nghĩa).
+
+  types:
+    - type: "Khen thực chất là chê (Sarcasm)"
+      rule: "Dịch đúng từ ngữ khen, nhưng chọn tone/từ ngữ có thể gợi lên sự mỉa mai."
+      example:
+        original: "你真是太厉害了。" (Trong ngữ cảnh sarcastic)
+        bad_vi: "Anh thật sự giỏi quá." # quá thẳng thắn
+        good_vi: "Ồ, anh... giỏi thật đấy." # dấu chấm lửng gợi mỉa mai
+
+    - type: "Câu lịch sự thực chất là đe dọa"
+      rule: "Giữ hình thức lịch sự nhưng chọn từ ngữ/cấu trúc tạo cảm giác lạnh người."
+      example:
+        original: "请好好想清楚。" (Ngụ ý: Nếu không tao sẽ làm mày hối hận)
+        bad_vi: "Hãy suy nghĩ kỹ đi." # quá nhẹ nhàng
+        good_vi: "Hãy... suy nghĩ thật kỹ." # dấu lửng tạo sự đe dọa ngầm
+
+    - type: "Nhân vật giả vờ không biết"
+      rule: "Dịch đúng từ ngữ 'không biết', nhưng rhythm và từ chọn phải gợi lên sự giả tạo."
+      example:
+        original: "我不知道啊。" (Nhân vật đang nói dối)
+        bad_vi: "Tôi không biết." # quá tự nhiên
+        good_vi: "Tôi... không biết." # hoặc "Tôi có biết gì đâu." # tạo cảm giác nghi ngờ
+
+    - type: "Câu hỏi thực ra là tuyên bố"
+      rule: "Dịch là câu hỏi, nhưng chọn từ ngữ khiến người đọc cảm nhận đây là tuyên bố."
+      example:
+        original: "你以为你是谁？" (Rhetorical — không cần trả lời)
+        bad_vi: "Cậu nghĩ cậu là ai?" # nghe như hỏi thật
+        good_vi: "Mày tưởng mày là ai?" # nghe như chửi/tuyên bố
+
+# ================================================================
+# === PHẦN 2: NHỊP VĂN NÂNG CAO (Advanced Rhythm) ===
+# ================================================================
+advanced_rhythm:
+
+  sentence_length_guide:
+    action_scene:
+      max_words: 15
+      ideal_words: "5-10"
+      rule: "Câu ngắn = nhịp nhanh = tim đập nhanh. Không có câu nào >20 từ."
+      example: |
+        Tốt: "Hắn rút súng. Bóp cò. Khói tản ra."
+        Xấu: "Hắn rút súng ra một cách nhanh chóng và bóp cò, khói súng tản ra khắp nơi."
+
+    description_scene:
+      max_words: 40
+      ideal_words: "15-30"
+      rule: "Câu dài = không gian thở = cảm giác tĩnh lặng hoặc suy tư."
+      example: |
+        Tốt: "Ánh trăng lọt qua khe cửa sổ, vẽ lên sàn nhà những vệt sáng mỏng manh như sợi tơ."
+        Xấu: "Trăng sáng."
+
+    tense_dialogue:
+      max_words: 10
+      rule: "Hội thoại căng thẳng = câu cộc. Không có câu nào >12 từ."
+      example: |
+        Tốt: "Nói đi." / "Không." / "Tao cho mày thêm 10 giây."
+        Xấu: "Tôi yêu cầu bạn hãy nói thật với tôi về chuyện đó."
+
+    internal_monologue:
+      rule: "Dòng ý thức — được phép phá vỡ ngữ pháp. Câu bỏ lửng, câu hỏi tu từ, câu lặp."
+      example: |
+        Tốt: "Mình đang làm gì thế này? Không... không được. Phải tiếp tục. Nhưng nếu..."
+        Xấu: "Cô tự hỏi bản thân rằng tại sao cô lại làm điều này."
+
+  stress_position:
+    rule: |
+      Trong tiếng Việt, từ ở CUỐI CÂU nhận nhiều nhấn nhá nhất.
+      Đặt từ QUAN TRỌNG NHẤT của câu ở cuối câu.
+    examples:
+      - bad: "Hắn đã biết sự thật từ lâu rồi."
+        good: "Hắn biết. Từ lâu rồi."
+      - bad: "Giọng cô bỗng trở nên lạnh lùng."
+        good: "Giọng cô lạnh."
+
+  the_silence_technique:
+    rule: |
+      Đôi khi câu ngắn nhất = câu hay nhất.
+      Sau đoạn mô tả dài hoặc hành động dữ dội, một câu cực ngắn tạo hiệu ứng cực mạnh.
+    examples:
+      - context: "Sau đoạn mô tả cảnh mưa dài"
+        sentence: "Mưa."
+      - context: "Sau hành động bạo lực đột ngột"
+        sentence: "Im lặng."
+      - context: "Sau tiết lộ thông tin bất ngờ"
+        sentence: "Anh ta biết."
+
+  cliffhanger_ending:
+    rule: |
+      Câu kết cảnh là câu quan trọng nhất của đoạn.
+      Phải có: tension (nếu là cliffhanger) HOẶC dư âm (nếu là kết tĩnh).
+      TUYỆT ĐỐI không để câu kết cảnh bị chìm nghỉm trong đoạn.
+    techniques:
+      - "Câu ngắn đột ngột sau chuỗi câu dài"
+      - "Câu hỏi tu từ bỏ lửng"
+      - "Từ cuối câu là từ bất ngờ hoặc nặng về nghĩa"
+      - "Dấu '...' khi bản gốc có lửng"
+    examples:
+      - bad: "Hắn rời đi trong bóng tối và tiếng mưa vẫn còn tiếp tục rơi và hắn biết sự thật."
+        good: "Hắn biết sự thật. Mưa vẫn rơi."
+
+# ================================================================
+# === PHẦN 3: VOICE SIGNATURE — DẤU ẤN GIỌNG NHÂN VẬT ===
+# ================================================================
+voice_signature:
+  principle: |
+    Mỗi nhân vật có "voice signature" — bộ đặc trưng ngôn ngữ riêng.
+    Nếu bỏ hết dialogue tags, người đọc vẫn phân biệt được ai đang nói.
+
+  dimensions:
+    - "Độ dài câu thoại đặc trưng"
+    - "Từ vựng ưa dùng (lóng / Hán Việt / thuần Việt / học thuật)"
+    - "Sentence-final particles đặc trưng"
+    - "Cách xưng hô đặc trưng với từng nhân vật khác"
+    - "Có hay không có: châm biếm / trích dẫn / ẩn dụ / câu cộc"
+    - "Nhịp điệu: nhanh-ngắn / chậm-dài / thất thường"
+
+  dialogue_attribution_test:
+    rule: |
+      Sau khi dịch xong đoạn hội thoại:
+      Đọc lại, bỏ hết dialogue tags (như: "Đấu Thập Phương nói", "Hướng Tiểu Viên hỏi").
+      Người đọc có nhận ra ai đang nói không?
+      Nếu KHÔNG → Các nhân vật chưa có giọng riêng → PHẢI sửa.
+
+  forbidden:
+    - "Nhân vật thô lỗ/giang hồ dùng kính ngữ (trừ khi đang giả vờ)"
+    - "Nhân vật trí thức dùng lóng đường phố (trừ khi cố ý hạ mình)"
+    - "Hai nhân vật có tính cách hoàn toàn khác nhau lại dùng cùng một kiểu câu"
+
+# ================================================================
+# === PHẦN 4: XỬ LÝ ĐẶC BIỆT ===
+# ================================================================
+special_cases:
+
+  chengyu_and_idioms:
+    rule: |
+      Thành ngữ 4 chữ Trung → 3 phương án:
+      1. Có tương đương Việt → dùng bản Việt
+      2. Hán Việt phổ biến và hay → giữ Hán Việt
+      3. Không có tương đương → dịch ý, giữ nhịp 4 âm tiết nếu có thể
+    test: "Đọc to thành ngữ dịch xong — nghe có tự nhiên không? Có vần điệu không?"
+
+  wordplay:
+    rule: |
+      Chơi chữ đồng âm (谐音), ngữ nghĩa hai lớp (双关):
+      - Nếu plot-critical → PHẢI giải thích trong text hoặc chú thích.
+      - Nếu chỉ là humor phụ → tìm chơi chữ tương đương tiếng Việt, hoặc bỏ qua.
+    priority: "Hiệu ứng > Fidelity trong trường hợp này."
+
+  humor:
+    rule: |
+      Câu hài hước phải buồn cười khi đọc bằng tiếng Việt.
+      Nếu hài hước gốc dựa trên yếu tố văn hóa Trung không thể chuyển → 
+      tìm yếu tố hài hước thay thế tương đương về hiệu ứng.
+    test: "Đọc câu hài hước to lên. Mình có muốn cười không?"
+
+  onomatopoeia:
+    rule: |
+      Tiếng động/từ tượng thanh Trung → dùng tương đương Việt, không phiên âm.
+      Tham chiếu knowledge/onomatopoeia.yaml.
+    examples:
+      - zh: "咣当" → vi: "ầm" hoặc "đùng" tùy loại âm thanh
+      - zh: "噌噌" → vi: "vèo vèo" hoặc "xoẹt xoẹt"
+
+  pov_shift:
+    rule: |
+      Khi bản gốc chuyển POV đột ngột (cảnh cảnh sát → cảnh tội phạm):
+      KHÔNG thêm câu nối giải thích. Giữ nguyên sự đột ngột.
+      Người đọc sẽ hiểu từ ngữ cảnh.
+
+  parallel_structure:
+    rule: |
+      Khi bản gốc dùng cấu trúc song song:
+      PHẢI dịch với cấu trúc song song tương đương trong tiếng Việt.
+      Không phá vỡ tính song song.
+    example:
+      zh: "第一家，没有。第二家，没有。第三家……"
+      vi: "Nhà thứ nhất, không có. Nhà thứ hai, không có. Nhà thứ ba..."
+
+# ================================================================
+# === PHẦN 5: BỘ CÂU HỎI VÀNG CỦA DỊCH GIẢ LÃO THÀNH ===
+# ================================================================
+master_checklist:
+  description: "Sau khi hoàn thành bất kỳ chunk nào, tự hỏi 5 câu này:"
+
+  questions:
+    1: |
+      "Câu nào trong chunk này yếu nhất?"
+      → Câu đúng nhưng nhạt, hoặc câu vấp, hoặc câu chưa đúng giọng nhân vật.
+      → Sửa ngay.
+
+    2: |
+      "Nếu bỏ hết dialogue tags, người đọc có biết ai đang nói không?"
+      → Nếu không: các nhân vật chưa có giọng riêng → sửa voice.
+
+    3: |
+      "Câu kết cảnh có để lại dư âm không?"
+      → Nếu không: câu kết đang bị chìm nghỉm → viết lại.
+
+    4: |
+      "Có câu nào đọc lên tôi muốn đọc lại lần hai không?"
+      → Nếu có: câu đó vấp → sửa cấu trúc hoặc từ ngữ.
+
+    5: |
+      "Cảm xúc của tôi khi đọc xong chunk này là gì?"
+      → Có khớp với cảm xúc tác giả muốn truyền tải không?
+      → Nếu không: emotional impact bị mất → tìm câu/đoạn đang "tắt" cảm xúc đó.

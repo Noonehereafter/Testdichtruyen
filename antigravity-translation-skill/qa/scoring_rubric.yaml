@@ -1,0 +1,204 @@
+# qa/scoring_rubric.yaml
+# Tiêu chí chấm điểm chất lượng — 10 chiều, tổng 100 điểm.
+# Chỉ xuất bản khi tổng điểm ≥ 88/100 (nâng chuẩn từ 85).
+
+minimum_score: 88
+
+# === LƯU Ý QUAN TRỌNG ===
+# Điểm không cộng tổng cơ học. AI phải tự LƯỢNG GIÁ từng chiều dựa trên cảm nhận thực tế.
+# Nếu bất kỳ chiều nào ≤ 6 điểm → PHẢI sửa trước khi xuất, bất kể tổng điểm.
+
+rubric:
+
+  # === CHIỀU 1: FIDELITY (20 điểm) ===
+  fidelity:
+    weight: 20
+    description: "Trung thực tuyệt đối với bản gốc — cả nghĩa hiển, nghĩa ngầm, và subtext."
+    checkpoints:
+      - "Không dịch sai nghĩa (denotation)."
+      - "Bảo toàn nghĩa ngầm (connotation)."
+      - "Bảo toàn nghĩa ngữ dụng (pragmatic meaning): câu khen thực chất là chê, câu lịch sự thực chất là đe dọa."
+      - "Subtext được giữ nguyên khoảng cách giữa điều nói và điều muốn nói."
+      - "Không sót đoạn/câu."
+      - "Không thêm ý không có trong gốc."
+    scoring:
+      20: "Hoàn hảo — không sai sót nào, kể cả subtext tinh tế."
+      16: "Rất tốt — 1-2 lỗi nhỏ không ảnh hưởng nghĩa."
+      12: "Trung bình — có lỗi ảnh hưởng nghĩa nhẹ hoặc mất subtext."
+      8: "Kém — nhiều lỗi hoặc sót đoạn hoặc mất hoàn toàn subtext."
+      0: "Thất bại — bịa ý hoặc sai nghĩa nghiêm trọng."
+
+  # === CHIỀU 2: FLUENCY (15 điểm) ===
+  fluency:
+    weight: 15
+    description: "Đọc tự nhiên, mượt mà, không vấp — và có CHẤT VĂN."
+    checkpoints:
+      - "Ngữ pháp chuẩn Việt."
+      - "Không có cấu trúc calque."
+      - "Từ vựng phù hợp ngữ cảnh và phong phú."
+      - "KHÔNG có 'mùi dịch' — kể cả 'mùi dịch nước' (câu đúng nhưng vô vị)."
+      - "Mỗi câu đọc lên nghe tự nhiên như văn gốc tiếng Việt."
+    scoring:
+      15: "Hoàn hảo — đọc như văn gốc tiếng Việt của tác giả bản ngữ."
+      12: "Rất tốt — 1-2 chỗ hơi vấp nhưng chấp nhận được."
+      9: "Trung bình — đọc được nhưng có chỗ gượng, có mùi dịch nước."
+      6: "Kém — nhiều chỗ mùi dịch rõ rệt hoặc vô vị."
+      0: "Thất bại — dịch máy."
+    warning: "Nếu có bất kỳ câu nào người đọc phải đọc lại 2 lần → điểm KHÔNG QUÁ 9."
+
+  # === CHIỀU 3: CONSISTENCY (15 điểm) ===
+  consistency:
+    weight: 15
+    description: "Nhất quán xuyên suốt — tên, xưng hô, thuật ngữ, giọng điệu."
+    checkpoints:
+      - "Xưng hô không đổi khi cùng context."
+      - "Tên riêng đồng nhất với entities.yaml."
+      - "Thuật ngữ thống nhất với terminology.yaml."
+      - "Giọng điệu nhân vật nhất quán với voice_profiles.yaml."
+      - "Biệt danh khớp 100% với aliases.yaml."
+    scoring:
+      15: "Hoàn hảo — không sai sót nào."
+      12: "Rất tốt — 1 lỗi nhỏ."
+      9: "Trung bình — 2-3 lỗi."
+      6: "Kém — nhiều lỗi nhất quán."
+      0: "Thất bại — hỗn loạn."
+
+  # === CHIỀU 4: RHYTHM (12 điểm) — nâng tầm quan trọng ===
+  rhythm:
+    weight: 12
+    description: "Nhịp văn sống động, đa dạng, phù hợp từng loại cảnh."
+    checkpoints:
+      - "Câu dài/ngắn xen kẽ hợp lý — KHÔNG bao giờ 3 câu cùng độ dài liên tiếp."
+      - "Đoạn hành động = câu ngắn 5-15 từ, gấp gáp."
+      - "Đoạn miêu tả = câu dài 15-35 từ, uyển chuyển."
+      - "Đoạn hội thoại căng thẳng = câu <10 từ."
+      - "Câu kết cảnh ngắn và có dư âm."
+      - "Từ quan trọng nhất nằm ở cuối câu (stress position)."
+    scoring:
+      12: "Hoàn hảo — nhịp văn như nhạc, mỗi đoạn đều có nhịp thở riêng."
+      9: "Rất tốt — phần lớn nhịp đẹp, có vài chỗ chưa hoàn hảo."
+      6: "Trung bình — đều đều, nhàm chán nhưng không sai."
+      3: "Kém — nhịp đơn điệu, robot."
+      0: "Thất bại — không có nhịp."
+    warning: "Nếu có 3+ câu cùng cấu trúc V-O liên tiếp → điểm KHÔNG QUÁ 6."
+
+  # === CHIỀU 5: REGISTER (10 điểm) ===
+  register:
+    weight: 10
+    description: "Ngữ vực chính xác theo bối cảnh và nhân vật."
+    checkpoints:
+      - "Register đúng cho từng scene."
+      - "Register transitions mượt — không đột ngột."
+      - "Particles cuối câu phù hợp register và quan hệ."
+      - "Classifiers chính xác."
+      - "Cùng nhân vật, cùng scene, không bị đổi register ngẫu nhiên."
+    scoring:
+      10: "Hoàn hảo — register chính xác tuyệt đối."
+      8: "Rất tốt — 1 lỗi nhỏ."
+      6: "Trung bình — 2-3 lỗi."
+      4: "Kém — register sai nhiều."
+      0: "Thất bại — register hỗn loạn."
+
+  # === CHIỀU 6: ANTI-TRANSLATIONESE (10 điểm) ===
+  anti_translationese:
+    weight: 10
+    description: "Không còn dấu vết mùi dịch — kể cả mùi dịch nước."
+    checkpoints:
+      - "Không lạm dụng đã/sẽ/đang."
+      - "Không có cấu trúc calque (Anh hoặc Trung)."
+      - "Không có passive phi tự nhiên."
+      - "Không lặp chủ ngữ thừa."
+      - "Không lạm dụng 'của' dịch 的 (Trung→Việt)."
+      - "KHÔNG CÓ 'mùi dịch nước': câu đúng nhưng vô vị, trơn tru quá mức."
+      - "Trật tự từ tự nhiên tiếng Việt."
+    scoring:
+      10: "Hoàn hảo — đọc như văn bản Việt gốc, kể cả giọng văn."
+      8: "Rất tốt — 1-2 chỗ nhẹ."
+      6: "Trung bình — có mùi dịch hoặc mùi dịch nước nhưng ít."
+      4: "Kém — mùi dịch rõ rệt, nhiều câu vô vị."
+      0: "Thất bại — dịch máy."
+
+  # === CHIỀU 7: CULTURAL RESONANCE (8 điểm) ===
+  cultural_resonance:
+    weight: 8
+    description: "Cộng hưởng văn hóa Việt — người Việt đọc không thấy xa lạ."
+    checkpoints:
+      - "Thành ngữ/tục ngữ được bản địa hóa theo hiệu ứng."
+      - "Chửi thề đúng mức độ — không giảm bậc, không che đậy."
+      - "Tiếng lóng/giang hồ dùng đúng tương đương Việt."
+      - "Không gây xa lạ cho người Việt (không Việt hóa quá mức, không giữ nguyên quá mức)."
+    scoring:
+      8: "Hoàn hảo — đọc như sách Việt."
+      6: "Rất tốt — phần lớn tự nhiên."
+      4: "Trung bình — có vài chỗ xa lạ."
+      2: "Kém — nhiều chỗ người Việt thấy lạ."
+      0: "Thất bại — như đọc bản gốc."
+
+  # === CHIỀU 8: EMOTIONAL FIDELITY (5 điểm) ===
+  emotional_fidelity:
+    weight: 5
+    description: "Bản dịch gợi cùng cảm xúc với bản gốc, đúng cường độ."
+    checkpoints:
+      - "Đoạn buồn → bản dịch có gợi buồn?"
+      - "Đoạn căng thẳng → có tạo hồi hộp?"
+      - "Đoạn hài → có buồn cười?"
+      - "Cường độ cảm xúc không bị giảm hoặc tăng quá mức."
+      - "Câu climax và punch line đủ mạnh."
+    scoring:
+      5: "Hoàn hảo — cảm xúc tương đương bản gốc."
+      4: "Rất tốt — phần lớn đạt."
+      3: "Trung bình — có chỗ bị san phẳng."
+      2: "Kém — cảm xúc bị giảm đáng kể."
+      0: "Thất bại — đọc mà không cảm nhận được gì."
+
+  # === CHIỀU 9: CREATIVITY (3 điểm) ===
+  creativity:
+    weight: 3
+    description: "Xử lý sáng tạo các đoạn khó — thành ngữ, wordplay, cliffhanger."
+    checkpoints:
+      - "Chơi chữ có giải pháp sáng tạo?"
+      - "Thành ngữ xa lạ → tìm được tương đương Việt hay?"
+      - "Câu khó → cấu trúc lại sáng tạo mà không mất ý?"
+      - "Câu kết cảnh → có dư âm không?"
+    scoring:
+      3: "Hoàn hảo — giải pháp sáng tạo, đọc lên thấy hay."
+      2: "Rất tốt — có giải pháp tốt."
+      1: "Trung bình — dịch an toàn, không sáng tạo."
+      0: "Kém — né tránh đoạn khó hoặc dịch thô."
+
+  # === CHIỀU 10: INVISIBLE SEAM (2 điểm) — Chiều mới ===
+  invisible_seam:
+    weight: 2
+    description: "Chỗ nối giữa các đoạn, cảnh, chunk — người đọc không cảm nhận điểm gãy."
+    checkpoints:
+      - "Chuyển cảnh mượt mà không cần câu nối giải thích."
+      - "Transition giữa tường thuật và hội thoại tự nhiên."
+      - "Cuối chunk không bị đứt giữa chừng."
+    scoring:
+      2: "Hoàn hảo — người đọc không nhận ra chỗ nối."
+      1: "Chấp nhận được — có vài chỗ hơi gợn chuyển cảnh."
+      0: "Kém — chuyển cảnh gượng gạo, người đọc nhận ra ngay."
+
+# ================================================================
+# === QUY TRÌNH CHẤM ĐIỂM ===
+# ================================================================
+scoring_procedure:
+  1: "Sau khi hoàn thành Phase 3 (Refine), AI tự chấm điểm từng chiều."
+  2: "Nếu BẤT KỲ chiều nào ≤ 6 điểm → PHẢI sửa ngay, không được xuất."
+  3: "Tính tổng. Nếu tổng < 88 → tự sửa → chấm lại. Tối đa 2 vòng lặp."
+  4: "Nếu sau 2 vòng vẫn < 88 → xuất kèm cảnh báo cho user."
+  5: "Nếu tổng ≥ 88 → GHI TRỰC TIẾP vào file đích."
+
+output_format: |
+  📊 QA Score:
+  - Fidelity: [X]/20
+  - Fluency: [X]/15
+  - Consistency: [X]/15
+  - Rhythm: [X]/12
+  - Register: [X]/10
+  - Anti-Translationese: [X]/10
+  - Cultural: [X]/8
+  - Emotional Fidelity: [X]/5
+  - Creativity: [X]/3
+  - Invisible Seam: [X]/2
+  - TOTAL: [X]/100 → [PASS ✅ / FAIL ❌]

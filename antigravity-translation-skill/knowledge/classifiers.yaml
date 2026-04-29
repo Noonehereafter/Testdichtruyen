@@ -1,0 +1,70 @@
+# knowledge/classifiers.yaml
+# Loại từ (noun classifiers) tiếng Việt — dùng đúng loại từ là dấu hiệu của bản dịch tự nhiên.
+# AI PHẢI chọn classifier phù hợp ngữ cảnh, KHÔNG mặc định dùng "cái" cho mọi thứ.
+
+classifiers:
+  # === Người ===
+  - classifier: "người"
+    usage: "Con người nói chung, trung tính"
+    examples: ["người đàn ông", "người phụ nữ", "người lạ"]
+  - classifier: "vị"
+    usage: "Người được kính trọng, trang trọng"
+    examples: ["vị giáo sư", "vị thẩm phán", "vị khách quý"]
+  - classifier: "tên"
+    usage: "Người bị khinh miệt, tội phạm"
+    examples: ["tên cướp", "tên sát nhân", "tên phản bội"]
+  - classifier: "gã"
+    usage: "Đàn ông, hơi khinh hoặc trung tính-thấp"
+    examples: ["gã đàn ông", "gã bartender", "gã lang thang"]
+  - classifier: "thằng"
+    usage: "Đàn ông/con trai, thân mật hoặc khinh"
+    examples: ["thằng bé", "thằng nhóc", "thằng khốn"]
+  - classifier: "con"
+    usage: "Con gái/phụ nữ (thân mật hoặc khinh), trẻ em"
+    examples: ["con bé", "con nhỏ"]
+  - classifier: "mụ/ả"
+    usage: "Phụ nữ, khinh miệt"
+    examples: ["mụ ta", "ả đàn bà"]
+
+  # === Đồ vật ===
+  - classifier: "cái"
+    usage: "Đồ vật thông dụng, mặc định cho vật vô tri"
+    examples: ["cái bàn", "cái ghế", "cái ly"]
+  - classifier: "chiếc"
+    usage: "Đồ vật đơn lẻ, nhấn mạnh sự cô đơn/đơn độc hoặc đẹp"
+    examples: ["chiếc xe", "chiếc nhẫn", "chiếc lá"]
+  - classifier: "con"
+    usage: "Động vật; một số vật nhỏ/dài"
+    examples: ["con chó", "con dao", "con đường"]
+  - classifier: "bức"
+    usage: "Tranh, ảnh, tường, thư"
+    examples: ["bức tranh", "bức ảnh", "bức tường", "bức thư"]
+  - classifier: "tấm"
+    usage: "Vật phẳng, mỏng"
+    examples: ["tấm ảnh", "tấm bản đồ", "tấm vé"]
+  - classifier: "quả/trái"
+    usage: "Hoa quả, vật tròn"
+    examples: ["quả bóng", "trái cam", "quả đồi"]
+  - classifier: "thanh/cây"
+    usage: "Vật dài, thẳng"
+    examples: ["thanh kiếm", "cây súng", "cây đèn"]
+  - classifier: "khẩu"
+    usage: "Súng (quân sự/cảnh sát)"
+    examples: ["khẩu súng lục", "khẩu AK"]
+  - classifier: "viên"
+    usage: "Đạn, thuốc, viên chức"
+    examples: ["viên đạn", "viên thuốc", "viên cảnh sát"]
+
+  # === Trừu tượng ===
+  - classifier: "vụ"
+    usage: "Vụ việc, sự kiện (pháp lý, tin tức)"
+    examples: ["vụ án", "vụ cướp", "vụ nổ"]
+  - classifier: "cuộc"
+    usage: "Sự kiện có diễn biến"
+    examples: ["cuộc chiến", "cuộc họp", "cuộc gọi"]
+  - classifier: "nỗi"
+    usage: "Cảm xúc tiêu cực"
+    examples: ["nỗi đau", "nỗi sợ", "nỗi buồn"]
+  - classifier: "niềm"
+    usage: "Cảm xúc tích cực"
+    examples: ["niềm vui", "niềm tin", "niềm hy vọng"]

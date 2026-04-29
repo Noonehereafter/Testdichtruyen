@@ -1,0 +1,125 @@
+# qa/qa_rules.yaml
+# Các luật kiểm tra QA tự động — 10 lớp kiểm tra
+rules:
+  - id: check_structure
+    layer: 1
+    description: "Đảm bảo không mất thẻ HTML/Markdown, class, href, src, id. Kiểm tra thẻ mở/đóng."
+    critical: true
+    auto_fix: false
+    
+  - id: check_entities
+    layer: 2
+    description: "Kiểm tra tên riêng có bị dịch sai, đổi, hoặc không khớp entities.yaml. Kiểm tra aliases.yaml."
+    critical: true
+    auto_fix: true
+    reference: ["knowledge/entities.yaml", "knowledge/aliases.yaml"]
+    
+  - id: check_honorifics
+    layer: 3
+    description: "Kiểm tra xưng hô so với ma trận trong honorifics.yaml. Xét quan hệ quyền lực, thân/sơ, bối cảnh."
+    critical: true
+    auto_fix: true
+    reference: ["knowledge/honorifics.yaml"]
+    
+  - id: check_terminology
+    layer: 4
+    description: "Kiểm tra thuật ngữ chuyên ngành khớp terminology.yaml. Không dùng forbidden_translations."
+    critical: true
+    auto_fix: true
+    reference: ["knowledge/terminology.yaml", "knowledge/titles.yaml"]
+    
+  - id: check_voice
+    layer: 5
+    description: "Kiểm tra giọng điệu nhân vật khớp voice_profiles.yaml. Speech rhythm, localization_strategy."
+    critical: true
+    auto_fix: false
+    reference: ["knowledge/voice_profiles.yaml"]
+    
+  - id: check_fidelity
+    layer: 6
+    description: "Đảm bảo không thêm bớt nội dung ngoài nguồn. So sánh số đoạn/câu. Kiểm tra nghĩa ngầm."
+    critical: true
+    auto_fix: false
+    
+  - id: check_completion
+    layer: 7
+    description: "Kiểm tra điểm dừng có rõ ràng. continuation_log.yaml đầy đủ nếu chưa xong."
+    critical: true
+    auto_fix: true
+    reference: ["project/continuation_log.yaml"]
+    
+  - id: check_rhythm
+    layer: 8
+    description: "Kiểm tra nhịp văn: câu dài/ngắn xen kẽ. Không 3+ câu cùng độ dài liên tiếp. Đoạn hành động = câu ngắn."
+    critical: false
+    auto_fix: true
+    
+  - id: check_register
+    layer: 9
+    description: "Kiểm tra register đúng cho scene. Particles cuối câu phù hợp. Classifiers chính xác."
+    critical: true
+    auto_fix: true
+    reference: ["knowledge/register_rules.yaml", "knowledge/particles.yaml", "knowledge/classifiers.yaml"]
+    
+  - id: check_anti_translationese
+    layer: 10
+    description: "Quét forbidden_patterns.yaml. Phát hiện mùi dịch: đã/sẽ/đang thừa, calque, passive phi tự nhiên, pronoun stuffing."
+    critical: true
+    auto_fix: true
+    reference: ["qa/forbidden_patterns.yaml"]
+
+  - id: check_zero_english
+    layer: 11
+    description: "Quét toàn bộ output tìm từ tiếng Anh còn sót trong text content. Ngoại lệ: tên riêng đã khóa entities.yaml, thuật ngữ kỹ thuật không có tương đương Việt, nội dung HTML attributes. Mọi từ Anh khác PHẢI dịch sang Việt."
+    critical: true
+    auto_fix: true
+    reference: ["knowledge/entities.yaml", "knowledge/terminology.yaml"]
+
+  - id: check_completeness
+    layer: 12
+    description: "Đếm và đối chiếu: số thẻ <p>, số dòng text, số đoạn hội thoại trong source vs. output. Nếu chênh lệch > 0 → FAIL. AI phải bổ sung phần thiếu hoặc ghi continuation_log với số dòng đã dịch/còn thiếu."
+    critical: true
+    auto_fix: false
+
+  - id: check_alias_consistency
+    layer: 13
+    description: "Kiểm tra mọi biệt danh trong output khớp canonical_vi trong aliases.yaml. Nếu dùng forbidden_alternatives → FAIL. Mỗi biệt danh CHỈ CÓ MỘT cách dịch duy nhất."
+    critical: true
+    auto_fix: true
+    reference: ["knowledge/aliases.yaml"]
+
+  - id: check_multi_speaker
+    layer: 14
+    description: "Trong cảnh hội thoại ≥3 nhân vật: kiểm tra mỗi nhân vật có giọng nói riêng biệt (từ vựng, nhịp câu, xưng hô, particles khác nhau). Kiểm tra xưng hô TỪNG CẶP nhân vật nhất quán."
+    critical: true
+    auto_fix: false
+    reference: ["knowledge/voice_profiles.yaml", "knowledge/honorifics.yaml"]
+
+  - id: check_han_viet
+    layer: 15
+    description: "Khi source = tiếng Trung: kiểm tra tên người/địa danh Trung Quốc đúng Hán Việt, tên quốc tế giữ nguyên, thuật ngữ chuyên ngành đúng chuẩn. Không lẫn pinyin, không để chữ Hán lọt vào. Hán Việt vs thuần Việt phù hợp register."
+    critical: true
+    auto_fix: true
+    condition: "source_language == 'Chinese'"
+    reference: ["knowledge/han_viet_rules.yaml"]
+
+  - id: check_narrative_devices
+    layer: 16
+    description: "Kiểm tra các kỹ thuật kể chuyện được bảo toàn: POV shifts giữ nguyên sự chuyển đổi đột ngột, dramatic irony không bị spoil, cliffhanger giữ tension, parallel structure giữ nhịp lặp, pacing khớp bản gốc."
+    critical: true
+    auto_fix: false
+    reference: ["knowledge/narrative_devices.yaml"]
+
+  - id: check_source_clean
+    layer: 17
+    description: "Quét toàn bộ output tìm BẤT KỲ từ ngôn ngữ gốc nào còn sót trong text content (tiếng Trung, tiếng Anh, v.v.). Ngoại lệ: tên riêng đã khóa entities.yaml, HTML attributes. Mọi từ ngoại ngữ khác PHẢI dịch sang Việt."
+    critical: true
+    auto_fix: true
+    reference: ["knowledge/entities.yaml"]
+
+  - id: check_cultural_references
+    layer: 18
+    description: "Kiểm tra điển cố, thành ngữ, chơi chữ đã được xử lý đúng: điển cố phổ biến giữ Hán Việt, chơi chữ plot-critical được giải thích, thành ngữ dịch theo hiệu ứng không dịch từng chữ."
+    critical: true
+    auto_fix: false
+    reference: ["knowledge/chinese_wordplay.yaml", "knowledge/idioms.yaml", "knowledge/cultural_adaptation.yaml"]

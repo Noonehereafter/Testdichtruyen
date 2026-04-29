@@ -1,0 +1,19 @@
+# knowledge/locations.yaml
+# Địa danh.
+locations:
+  - original_name: "马桥镇"
+    vietnamese_translation: "Mã Kiều"
+    type: "Thị trấn"
+    notes: "Thuộc Thượng Hải."
+  - original_name: "抚州"
+    vietnamese_translation: "Phủ Châu"
+    type: "Thành phố"
+    notes: "Quê hương của Vương An Thạch."
+  - original_name: "朗润园"
+    vietnamese_translation: "Lãng Nhuận Viên"
+    type: "Địa điểm"
+    notes: "Nơi tác giả làm việc/sinh sống."
+  - original_name: "承泽园"
+    vietnamese_translation: "Thừa Trạch Viên"
+    type: "Địa điểm"
+    notes: "Nơi tác giả làm việc/sinh sống."

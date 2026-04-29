@@ -1,0 +1,18 @@
+# project/conflict_log.yaml
+# Log xung đột dịch thuật — ghi lại mọi mâu thuẫn với knowledge đã khóa.
+# AI PHẢI ghi vào đây thay vì âm thầm sửa. CẤM "dịch tạm rồi sửa sau."
+
+pending_conflicts: []
+  # Ví dụ template:
+  # - id: "conflict_001"
+  #   detected_in: "chapter_3"
+  #   entity: "John Doe"
+  #   field: "standard_title"
+  #   current_value: "Thanh tra"
+  #   new_value_found: "Chánh Thanh tra"
+  #   context: "Chapter 3 reveals he got promoted."
+  #   status: "pending" # [pending, resolved, rejected]
+  #   resolved_by: "" # user hoặc auto
+  #   resolution: ""
+
+resolved_conflicts: []

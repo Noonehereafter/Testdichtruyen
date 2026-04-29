@@ -1,0 +1,327 @@
+# qa/forbidden_patterns.yaml
+# Các mẫu câu, từ ngữ cấm sử dụng do mang "mùi dịch" (translationese).
+# AI PHẢI quét output qua danh sách này và tự sửa nếu phát hiện vi phạm.
+
+forbidden:
+  # ================================================================
+  # === NHÓM 1: LẠM DỤNG THÌ (Tense Marker Abuse) ===
+  # ================================================================
+  - id: tense_01
+    pattern: "đã [verb] rồi"
+    reason: "'đã' + 'rồi' là redundant. Chọn một: 'đã đi' hoặc 'đi rồi', không 'đã đi rồi'."
+    fix: "Bỏ 'đã' hoặc bỏ 'rồi'."
+    severity: high
+
+  - id: tense_02
+    pattern: "Lạm dụng 'đã' cho mọi past tense"
+    reason: "Tiếng Việt không bắt buộc đánh dấu quá khứ. Nếu ngữ cảnh rõ, 'đã' là thừa."
+    fix: "Bỏ 'đã' khi có trạng từ thời gian hoặc ngữ cảnh đã cho thấy quá khứ."
+    severity: high
+    examples:
+      - bad: "Hôm qua anh ấy đã đi đến trường."
+        good: "Hôm qua anh ấy đi học."
+
+  - id: tense_03
+    pattern: "Lạm dụng 'sẽ' cho mọi future tense"
+    reason: "Nếu ngữ cảnh đã cho thấy tương lai, 'sẽ' có thể thừa."
+    fix: "Cân nhắc bỏ 'sẽ' khi có trạng từ tương lai."
+    severity: medium
+
+  - id: tense_04
+    pattern: "Lạm dụng 'đang' cho mọi progressive"
+    reason: "'Đang' chỉ cần khi nhấn mạnh hành động ĐANG diễn ra."
+    fix: "Bỏ 'đang' khi ngữ cảnh đã rõ."
+    severity: medium
+
+  # ================================================================
+  # === NHÓM 2: CẤU TRÚC CALQUE (Calque Structures) ===
+  # ================================================================
+  - id: calque_01
+    pattern: "Bởi vì... cho nên..."
+    reason: "Dịch bám chữ 'Because... so...'. Tiếng Việt tự nhiên thường chỉ cần một vế."
+    fix: "Rút gọn: dùng 'vì' hoặc bỏ connector, để ngữ cảnh tự nối."
+    severity: high
+
+  - id: calque_02
+    pattern: "Mặc dù... nhưng mà..."
+    reason: "Redundant trong tiếng Việt."
+    fix: "Dùng 'dù... nhưng' hoặc 'tuy... nhưng'. Bỏ 'mà' thừa."
+    severity: medium
+
+  - id: calque_03
+    pattern: "Không chỉ... mà còn..."
+    reason: "Đôi khi quá bám chữ 'Not only... but also...'. Câu đơn giản hơn thường hay hơn."
+    fix: "Cân nhắc: 'Vừa A vừa B' hoặc tách thành hai câu."
+    severity: low
+
+  - id: calque_04
+    pattern: "Nó là... rằng..."
+    reason: "Dịch bám chữ 'It is... that...'. Tiếng Việt không dùng cấu trúc cleft sentence kiểu này."
+    fix: "Viết lại thành câu trực tiếp."
+    severity: high
+
+  - id: calque_05
+    pattern: "Có một... mà/người..."
+    reason: "Dịch bám chữ 'There is a... who/that...'. Tiếng Việt ít dùng cấu trúc existential."
+    fix: "Viết trực tiếp: 'Một gã đứng ở góc phòng' thay vì 'Có một gã đứng ở góc phòng'."
+    severity: medium
+
+  # ================================================================
+  # === NHÓM 3: THỤ ĐỘNG PHI TỰ NHIÊN (Unnatural Passive) ===
+  # ================================================================
+  - id: passive_01
+    pattern: "[Chủ thể vô tri] được [hành động] bởi [tác nhân]"
+    reason: "Tiếng Việt hiếm khi dùng thụ động cho vật vô tri."
+    fix: "Chuyển chủ động: 'Gió thổi bật cánh cửa.'"
+    severity: high
+    examples:
+      - bad: "Cánh cửa được mở ra bởi cơn gió."
+        good: "Gió thổi bật cánh cửa."
+      - bad: "Bức thư được viết bởi anh ấy."
+        good: "Anh ấy viết bức thư."
+
+  - id: passive_02
+    pattern: "Lạm dụng 'bị' cho non-negative passive"
+    reason: "'Bị' trong tiếng Việt mang nghĩa tiêu cực. 'Anh ấy bị tặng quà' là sai."
+    fix: "Dùng 'được' cho positive passive, hoặc chuyển chủ động."
+    severity: high
+
+  # ================================================================
+  # === NHÓM 4: LẶP CHỦ NGỮ THỪA (Pronoun Stuffing) ===
+  # ================================================================
+  - id: pronoun_01
+    pattern: "Lặp chủ ngữ 3+ câu liên tiếp"
+    reason: "Tiếng Việt lược bỏ chủ ngữ khi ngữ cảnh rõ. Lặp chủ ngữ mỗi câu là kiểu Anh."
+    fix: "Bỏ chủ ngữ ở câu 2, 3 khi cùng chủ thể."
+    severity: high
+    examples:
+      - bad: "Hắn bước đi. Hắn dừng lại. Hắn nhìn quanh."
+        good: "Hắn bước đi. Dừng lại. Nhìn quanh."
+
+  - id: pronoun_02
+    pattern: "Anh ấy/Cô ấy lặp lại liên tục"
+    reason: "'Anh ấy' 5 lần trong 1 đoạn quá nhàm. Dùng tên, đại từ rút gọn, hoặc lược bỏ."
+    fix: "Xen kẽ: tên riêng, hắn/y/gã (nam), nàng/cô ta (nữ), hoặc bỏ hẳn."
+    severity: medium
+
+  # ================================================================
+  # === NHÓM 5: TỪ VỰNG MÙI DỊCH (Translationese Vocabulary) ===
+  # ================================================================
+  - id: vocab_01
+    pattern: "sử dụng (quá trang trọng cho ngữ cảnh thường)"
+    reason: "'Sử dụng' chỉ dùng trong văn bản trang trọng."
+    fix: "Dùng 'dùng' trong hội thoại, 'sử dụng' trong tường thuật trang trọng."
+    severity: low
+
+  - id: vocab_02
+    pattern: "thực hiện (thay cho động từ trực tiếp)"
+    reason: "'Thực hiện việc kiểm tra' → 'kiểm tra'. Bỏ 'thực hiện' khi có thể dùng động từ trực tiếp."
+    fix: "Dùng động từ trực tiếp."
+    severity: medium
+
+  - id: vocab_03
+    pattern: "một cách [adj]"
+    reason: "Calque 'in a [adj] manner'. Tiếng Việt thường chỉ cần trạng từ trực tiếp."
+    fix: "'Một cách vui vẻ' → 'vui vẻ'. 'Một cách nhanh chóng' → 'nhanh chóng'."
+    severity: medium
+    examples:
+      - bad: "Anh ta nói một cách giận dữ."
+        good: "Anh ta giận dữ nói." # hoặc "Anh ta gầm lên."
+
+  - id: vocab_04
+    pattern: "Đề cập đến / Liên quan đến (quá formal)"
+    reason: "Quá trang trọng cho hầu hết ngữ cảnh văn chương."
+    fix: "Dùng 'nói về', 'nhắc đến', 'dính líu' tùy register."
+    severity: low
+
+  # ================================================================
+  # === NHÓM 6: "MÙI DỊCH NƯỚC" — ĐÚNG NHƯNG VÔ VỊ ===
+  # Đây là nhóm nguy hiểm nhất vì khó nhận ra
+  # ================================================================
+  - id: water_01
+    pattern: "Câu nối hai hành động đơn giản bằng 'và' hoặc 'rồi'"
+    reason: "Dịch thẳng kiểu Anh/Trung. Tiếng Việt tự nhiên để hành động đứng riêng."
+    fix: "Tách thành hai câu ngắn. Hoặc rút gọn một trong hai hành động."
+    severity: high
+    examples:
+      - bad: "Cô đứng dậy và bước đến cửa sổ."
+        good: "Cô đứng dậy, bước đến cửa sổ." # hoặc tách: "Cô đứng dậy. Bước đến cửa sổ."
+      - bad: "Anh ta gật đầu rồi quay người bước đi."
+        good: "Anh ta gật đầu. Quay người."
+
+  - id: water_02
+    pattern: "bắt đầu [động từ]"
+    reason: "Calque. Tiếng Việt nói thẳng hành động, không cần 'bắt đầu' khi đã rõ."
+    fix: "Bỏ 'bắt đầu'. Dùng động từ trực tiếp. Hoặc dùng: 'Hắn trầm ngâm.' thay vì 'Hắn bắt đầu suy nghĩ.'"
+    severity: high
+    examples:
+      - bad: "Hắn bắt đầu suy nghĩ."
+        good: "Hắn trầm ngâm."
+      - bad: "Cô bắt đầu cảm thấy lo lắng."
+        good: "Cô bồn chồn."
+
+  - id: water_03
+    pattern: "tiếp tục [động từ]"
+    reason: "Thường thừa. Hành động tiếp diễn được hiểu từ ngữ cảnh."
+    fix: "Bỏ 'tiếp tục'. Dùng động từ trực tiếp."
+    severity: medium
+
+  - id: water_04
+    pattern: "với vẻ mặt [adj] / với giọng [adj]"
+    reason: "Calque tiếng Anh/Trung. Tiếng Việt đặt trạng từ sau động từ hoặc dùng hình ảnh."
+    fix: "'Với vẻ mặt buồn bã' → 'mặt buồn xo'. 'Với giọng lạnh lùng' → 'lạnh giọng' hoặc 'nói giọng băng giá'."
+    severity: medium
+    examples:
+      - bad: "Cô hỏi với giọng lo lắng."
+        good: "Cô lo lắng hỏi." # hoặc "Cô hỏi, giọng bồn chồn."
+      - bad: "Hắn trả lời với vẻ mặt thản nhiên."
+        good: "Hắn thản nhiên trả lời." # hoặc "Hắn trả lời, mặt không đổi sắc."
+
+  - id: water_05
+    pattern: "Trạng từ/tính từ full thay vì hình ảnh/động từ"
+    reason: "Văn chương hay dùng hình ảnh cụ thể thay vì tính từ trừu tượng."
+    fix: "Thay tính từ trừu tượng bằng hành động/hình ảnh cụ thể."
+    severity: medium
+    examples:
+      - bad: "Cô rất buồn."
+        good: "Cô ngồi yên. Không nói gì."
+      - bad: "Căn phòng rất lạnh."
+        good: "Hơi thở hắn trở thành một đám khói mỏng."
+
+  - id: water_06
+    pattern: "chợt nhận ra / đột nhiên nhận ra / bỗng nhận ra"
+    reason: "Overused. Mọi nhân vật đều 'chợt nhận ra' hoặc 'đột nhiên nhận ra' là dấu hiệu dịch máy."
+    fix: "Tìm cách diễn đạt khoảnh khắc nhận ra thông qua hành động hoặc câu ngắn đột ngột."
+    severity: medium
+    examples:
+      - bad: "Cô đột nhiên nhận ra sự thật."
+        good: "Cô đứng im. Sự thật hiện ra — lạnh ngắt." # hoặc đơn giản: "Rồi cô hiểu ra."
+
+  - id: water_07
+    pattern: "Câu văn học nhưng không ai nói như vậy"
+    reason: "Khi dịch hội thoại, phải dịch cách người thực nói, không phải cách sách giáo khoa dạy."
+    fix: "Hội thoại phải nghe tự nhiên khi đọc to. Nếu không: viết lại."
+    severity: high
+    examples:
+      - bad: "Tôi không hiểu tại sao anh lại làm điều đó."
+        good: "Anh làm thế để làm gì?" # hoặc "Sao anh lại thế?"
+
+  # ================================================================
+  # === NHÓM 7: CÂU HỎI / CẢM THÁN CỨNG ===
+  # ================================================================
+  - id: question_01
+    pattern: "Có phải... không? (quá formal cho hội thoại casual)"
+    reason: "Trong hội thoại thân mật, quá cứng."
+    fix: "Dùng particles hỏi phù hợp register: hả, à, sao, ư."
+    severity: medium
+
+  - id: excl_01
+    pattern: "Thật là [adj]! (quá formal)"
+    reason: "'Thật là đẹp!' nghe cứng."
+    fix: "Dùng 'quá', 'thật', 'ghê' tùy register."
+    severity: low
+
+  # ================================================================
+  # === NHÓM 8: CONNECTOR THỪA ===
+  # ================================================================
+  - id: connector_01
+    pattern: "Tuy nhiên, ... Mặt khác, ... Hơn nữa, ..."
+    reason: "Lạm dụng connectors đầu câu là kiểu viết Anh. Tiếng Việt để ngữ cảnh tự nối nhiều hơn."
+    fix: "Giảm 50% connectors. Để câu tự nối bằng logic."
+    severity: medium
+
+  - id: connector_02
+    pattern: "Và sau đó... Và rồi..."
+    reason: "'And then' lặp lại quá nhiều."
+    fix: "Bỏ 'và' đầu câu. Dùng dấu chấm hoặc dấu phẩy."
+    severity: medium
+
+  # ================================================================
+  # === NHÓM 9: MÙI DỊCH TRUNG→VIỆT ===
+  # ================================================================
+  - id: zh_calque_01
+    pattern: "Lạm dụng 'của' dịch 的"
+    reason: "Tiếng Trung dùng 的 rất nhiều nhưng tiếng Việt không cần 'của' ở mọi chỗ."
+    fix: "Bỏ 'của' khi quan hệ sở hữu đã rõ: 'đôi mắt cô', 'gương mặt hắn'."
+    severity: high
+    examples:
+      - bad: "Suy nghĩ của anh ta rất phức tạp."
+        good: "Đầu óc hắn rối bời."
+
+  - id: zh_calque_02
+    pattern: "Calque cấu trúc 把 (bả) → 'đem/lấy...'"
+    reason: "Dịch sát 把 thành 'đem' hoặc 'lấy' rất cứng."
+    fix: "Bỏ 'đem/lấy', dùng câu chủ động trực tiếp."
+    severity: high
+    examples:
+      - bad: "Hắn đem cánh cửa đóng lại."
+        good: "Hắn đóng sập cửa."
+
+  - id: zh_calque_03
+    pattern: "Calque 让/使 (causative) → 'khiến cho... cảm thấy...'"
+    reason: "Lạm dụng 'khiến cho' + 'cảm thấy' là dịch sát cấu trúc causative Trung."
+    fix: "Bỏ 'khiến cho' hoặc 'cảm thấy', diễn đạt trực tiếp."
+    severity: high
+    examples:
+      - bad: "Điều này khiến cho anh ta cảm thấy rất buồn."
+        good: "Nghe xong mà buồn."
+
+  - id: zh_calque_04
+    pattern: "Lạm dụng 'một' dịch 一个"
+    reason: "Tiếng Trung dùng 一个 trước hầu hết danh từ. Tiếng Việt không cần."
+    fix: "Bỏ 'một' khi không cần nhấn mạnh số lượng."
+    severity: medium
+    examples:
+      - bad: "Có một người đàn ông đứng ở một góc của một căn phòng."
+        good: "Một gã đứng ở góc phòng."
+
+  - id: zh_calque_05
+    pattern: "'rất là' dịch sát 很/非常"
+    reason: "'Rất là' = mùi dịch Trung rõ rệt."
+    fix: "Bỏ 'là'. Dùng 'rất' hoặc 'lắm'."
+    severity: medium
+    examples:
+      - bad: "Rất là đẹp, rất là tốt."
+        good: "Đẹp lắm, tốt lắm."
+
+  - id: zh_calque_06
+    pattern: "Câu bị động dịch sát 被"
+    reason: "Tiếng Trung 被 dùng cho cả positive và negative. Tiếng Việt ưu tiên chủ động."
+    fix: "Chuyển về câu chủ động khi tự nhiên hơn."
+    severity: high
+    examples:
+      - bad: "Hắn bị anh ta đánh."
+        good: "Anh ta đánh hắn."
+
+  - id: zh_calque_07
+    pattern: "Câu > 50 từ tiếng Việt không có dấu chấm"
+    reason: "Tiếng Trung nối nhiều mệnh đề bằng 逗号. Tiếng Việt cần ngắt ra."
+    fix: "Ngắt câu dài thành 2-3 câu. Tìm điểm ngắt logic."
+    severity: high
+
+  # ================================================================
+  # === NHÓM 10: LỖI NHỊP VĂN (Rhythm Errors) ===
+  # ================================================================
+  - id: rhythm_01
+    pattern: "3+ câu liên tiếp cùng độ dài"
+    reason: "Nhịp đơn điệu = nhàm chán."
+    fix: "Phá vỡ bằng câu ngắn đột ngột hoặc câu dài mở ra."
+    severity: high
+    examples:
+      - bad: "Hắn bước vào phòng. Hắn nhìn quanh. Hắn ngồi xuống."
+        good: "Hắn bước vào phòng, nhìn quanh. Rồi ngồi xuống."
+
+  - id: rhythm_02
+    pattern: "Hành động quan trọng bị chôn giữa câu dài"
+    reason: "Hành động quan trọng phải được nhấn mạnh bằng vị trí hoặc câu ngắn."
+    fix: "Tách hành động quan trọng thành câu riêng, đặt ở cuối đoạn."
+    severity: medium
+
+  - id: rhythm_03
+    pattern: "Câu kết cảnh quá dài và không có điểm nhấn"
+    reason: "Câu kết cảnh là câu quan trọng nhất — phải để lại dư âm."
+    fix: "Câu kết cảnh nên ngắn, mạnh, hoặc bỏ lửng. Tuyệt đối không để nó chìm nghỉm."
+    severity: high
+    examples:
+      - bad: "Hắn rời đi trong bóng tối và tiếng mưa vẫn còn tiếp tục rơi."
+        good: "Hắn rời đi. Mưa vẫn rơi."

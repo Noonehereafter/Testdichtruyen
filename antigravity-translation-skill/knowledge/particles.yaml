@@ -1,0 +1,116 @@
+# knowledge/particles.yaml
+# Trợ từ cuối câu (sentence-final particles) — xác định register, cảm xúc, và quan hệ xã hội.
+# AI PHẢI chọn particle phù hợp register và quan hệ nhân vật. KHÔNG được thêm particle khi bản gốc không có tone tương ứng.
+
+particles:
+  # === Kính trọng / Lịch sự ===
+  - particle: "ạ"
+    register: "formal_respectful"
+    usage: "Kết thúc câu khi nói với người trên (tuổi/chức vụ). Bắt buộc khi subordinate nói với superior."
+    examples:
+      - "Vâng, thưa sếp ạ."
+      - "Em hiểu rồi ạ."
+    forbidden_with: ["tao/mày", "bọn mày", register giang hồ]
+
+  - particle: "thưa"
+    register: "formal_respectful"
+    usage: "Đặt đầu câu hoặc trước danh xưng khi thưa gửi người trên."
+    examples:
+      - "Thưa Chánh Thanh tra, vụ án đã có manh mối mới."
+
+  # === Thân mật / Bạn bè ===
+  - particle: "nhé"
+    register: "casual_friendly"
+    usage: "Đề nghị nhẹ nhàng, thân thiện. Dùng giữa bạn bè hoặc người ngang hàng."
+    examples:
+      - "Đi ăn nhé?"
+      - "Cẩn thận nhé."
+
+  - particle: "nhỉ"
+    register: "casual_friendly"
+    usage: "Tìm sự đồng tình, chia sẻ cảm xúc. Thường dùng giữa bạn bè thân."
+    examples:
+      - "Đẹp quá nhỉ?"
+      - "Lạ thật nhỉ."
+
+  - particle: "nha"
+    register: "casual_intimate"
+    usage: "Thân mật hơn 'nhé', thường dùng ở miền Nam hoặc giữa người rất thân."
+    examples:
+      - "Về sớm nha."
+      - "Nhớ ăn cơm nha."
+
+  # === Hỏi / Nghi vấn ===
+  - particle: "hả/hở"
+    register: "casual_questioning"
+    usage: "Hỏi lại, ngạc nhiên, hoặc xác nhận thông tin. Hơi thô khi dùng với người trên."
+    examples:
+      - "Thật hả?"
+      - "Mày nói gì hả?"
+
+  - particle: "à"
+    register: "neutral_questioning"
+    usage: "Hỏi nhẹ nhàng, trung tính. Dùng được trong nhiều register."
+    examples:
+      - "Anh đi rồi à?"
+      - "Vậy à?"
+
+  - particle: "ư"
+    register: "literary_questioning"
+    usage: "Ngạc nhiên, băn khoăn. Mang tính văn chương, ít dùng trong hội thoại đời thường."
+    examples:
+      - "Ngươi dám ư?"
+      - "Có thật vậy ư?"
+
+  - particle: "sao"
+    register: "neutral_questioning"
+    usage: "Hỏi lý do hoặc thể hiện ngạc nhiên."
+    examples:
+      - "Sao lại thế?"
+      - "Không đến sao?"
+
+  # === Mệnh lệnh / Thúc giục ===
+  - particle: "đi"
+    register: "imperative_casual"
+    usage: "Ra lệnh nhẹ hoặc thúc giục. Dùng giữa bạn bè hoặc superior → subordinate."
+    examples:
+      - "Đi đi!"
+      - "Nói đi."
+
+  - particle: "ngay"
+    register: "imperative_urgent"
+    usage: "Mệnh lệnh khẩn cấp, nghiêm túc."
+    examples:
+      - "Dừng lại ngay!"
+      - "Bỏ súng xuống ngay!"
+
+  - particle: "nào"
+    register: "imperative_encouraging"
+    usage: "Rủ rê, khuyến khích, kêu gọi."
+    examples:
+      - "Đi nào!"
+      - "Bắt đầu nào."
+
+  # === Cảm thán ===
+  - particle: "quá"
+    register: "exclamatory"
+    usage: "Nhấn mạnh mức độ, cảm thán."
+    examples:
+      - "Đẹp quá!"
+      - "Đau quá!"
+
+  - particle: "thật"
+    register: "exclamatory_literary"
+    usage: "Cảm thán có chiều sâu, thường dùng trong tường thuật."
+    examples:
+      - "Lạ thật."
+      - "Hay thật."
+
+  # === Giang hồ / Đường phố ===
+  - particle: "mẹ/má"
+    register: "vulgar_street"
+    usage: "Chửi thề, nhấn mạnh cảm xúc mạnh. Chỉ dùng khi bản gốc có tone tương ứng (f-word, damn, etc.)."
+    examples:
+      - "Đ*t mẹ!"
+      - "Khốn nạn thật!"
+    notes: "DỊCH ĐÚNG MỨC ĐỘ bản gốc. KHÔNG giảm nhẹ, KHÔNG né tránh. Mild profanity (damn/crap) → dùng vi_options tương ứng mức mild (chết tiệt/mẹ kiếp). Strong profanity (fuck) → dùng vi_options mức strong. Tham chiếu cultural_adaptation.yaml mục profanity_mapping."

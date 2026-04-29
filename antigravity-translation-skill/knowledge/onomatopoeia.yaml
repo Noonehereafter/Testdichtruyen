@@ -1,0 +1,71 @@
+# knowledge/onomatopoeia.yaml
+# Từ tượng thanh/tượng hình — ánh xạ đa ngôn ngữ → Việt
+# Bản dịch tiểu thuyết cần từ tượng thanh ĐÚNG ngôn ngữ đích để tạo hiệu ứng âm thanh.
+
+# === QUY TẮC ===
+# 1. Ưu tiên từ tượng thanh Việt tương đương (không dịch literal)
+# 2. Nếu không có tương đương → tả âm thanh bằng cách diễn đạt tự nhiên
+# 3. Giữ nguyên hiệu ứng: âm thanh mạnh = từ mạnh, nhẹ = nhẹ
+
+onomatopoeia:
+  # === TIẾNG TRUNG → VIỆT ===
+  - source_language: "Chinese"
+    entries:
+      # Tiếng đánh/va đập
+      - original: "砰 (pēng)"
+        vietnamese: ["Bùm", "Rầm", "Đoàng"]
+        context: "Tiếng súng, đóng cửa mạnh, nổ"
+      - original: "啪 (pā)"
+        vietnamese: ["Bốp", "Chát"]
+        context: "Tiếng tát, vỗ tay"
+      - original: "咔嚓 (kāchā)"
+        vietnamese: ["Rắc", "Tách"]
+        context: "Tiếng gãy, khóa mở"
+      - original: "嘭 (pēng)"
+        vietnamese: ["Rầm", "Ầm"]
+        context: "Va chạm mạnh"
+
+      # Tiếng người
+      - original: "哈哈 (hāhā)"
+        vietnamese: ["Ha ha"]
+        context: "Cười lớn"
+      - original: "嘻嘻 (xīxī)"
+        vietnamese: ["Hi hi", "Hì hì"]
+        context: "Cười khúc khích"
+      - original: "哼 (hēng)"
+        vietnamese: ["Hừ", "Hứ"]
+        context: "Khịt mũi, khinh thường"
+      - original: "嗯 (ēn/ǹg)"
+        vietnamese: ["Ừ", "Ừm", "Hừm"]
+        context: "Đồng ý, suy nghĩ"
+      - original: "啧 (zé)"
+        vietnamese: ["Tsk", "Chà"]
+        context: "Không hài lòng, sốt ruột"
+      - original: "嘶 (sī)"
+        vietnamese: ["Xì", "Rít"]
+        context: "Hít hơi đau, rắn rít"
+
+      # Tiếng môi trường
+      - original: "哗 (huā)"
+        vietnamese: ["Xoạt", "Ào"]
+        context: "Nước chảy, mưa"
+      - original: "呼 (hū)"
+        vietnamese: ["Vù", "Rít"]
+        context: "Gió thổi"
+      - original: "嗡 (wēng)"
+        vietnamese: ["Ù", "Vo vo"]
+        context: "Côn trùng bay, máy móc"
+
+  # === TIẾNG ANH → VIỆT ===
+  - source_language: "English"
+    entries:
+      - original: "Bang"
+        vietnamese: ["Đoàng", "Bùm"]
+      - original: "Crash"
+        vietnamese: ["Rầm", "Ầm"]
+      - original: "Click"
+        vietnamese: ["Tách", "Lách cách"]
+      - original: "Splash"
+        vietnamese: ["Tõm", "Bì bõm"]
+      - original: "Thud"
+        vietnamese: ["Bịch", "Huỵch"]

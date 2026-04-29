@@ -1,0 +1,70 @@
+# knowledge/honorifics.yaml
+# Cặp xưng hô bất biến dựa trên quan hệ và ngữ cảnh.
+# CRITICAL: Mỗi cặp nhân vật PHẢI có xưng hô NHẤT QUÁN trong cùng register.
+# Khi phát hiện cặp xưng hô mới, AI PHẢI ghi vào file này TRƯỚC KHI DỊCH.
+
+# === CẤU TRÚC MẪU ===
+# Mỗi entry cần:
+# - relationship: "Nhân vật A - Nhân vật B" (chỉ rõ ai)
+# - honorifics: chuỗi xưng hô "Tôi/Cô, Anh/Em" (A gọi B, B gọi A)
+# - context: bối cảnh áp dụng (công việc, bạn bè, gia đình, giang hồ)
+# - variants: (optional) biến thể theo tình huống (lúc tức giận, lúc đùa)
+# - pronoun_1: A tự xưng (nếu đơn giản)
+# - pronoun_2: A gọi B (nếu đơn giản)
+
+honorific_pairs:
+  - speaker: "Học trò"
+    listener: "Thầy/Cô (Trần Xuân Hoa)"
+    relationship_power: "Student-Teacher"
+    pronoun_speaker: "em / con"
+    pronoun_listener: "thầy / cô"
+    context: "Giảng đường, trao đổi học thuật"
+    notes: "Tác giả thường xưng hô thân mật với sinh viên."
+  - speaker: "Trần Xuân Hoa"
+    listener: "Học trò"
+    relationship_power: "Teacher-Student"
+    pronoun_speaker: "tôi / cô"
+    pronoun_listener: "các em / các bạn"
+    context: "Giảng đường, viết sách"
+    notes: "Tác giả dùng 'tôi' để giữ sự chuyên nghiệp nhưng 'cô' khi nói chuyện thân mật."
+
+  # === MẪU: Bạn bè ===
+  - speaker: "Bạn thân A"
+    listener: "Bạn thân B"
+    relationship_power: "Equal"
+    pronoun_speaker: "tôi / tao"
+    pronoun_listener: "ông / mày"
+    context: "Bạn bè lâu năm, nói chuyện thường ngày"
+    variants:
+      - context: "Lúc tức giận / cãi nhau"
+        pronoun_speaker: "tao"
+        pronoun_listener: "mày"
+      - context: "Lúc trêu chọc"
+        pronoun_speaker: "tao / ông nội"
+        pronoun_listener: "mày / thằng"
+    notes: "Bạn bè nam giới trẻ tuổi thường dùng ông/tôi hoặc tao/mày tùy mức thân thiết."
+
+  # === MẪU: Giang hồ ===
+  - speaker: "Đại ca"
+    listener: "Đàn em"
+    relationship_power: "Boss-Subordinate (underworld)"
+    pronoun_speaker: "anh / tao"
+    pronoun_listener: "mày / chú"
+    context: "Giang hồ, băng nhóm"
+    notes: "Đại ca gọi đàn em bằng 'chú' (bề trên), hoặc 'mày' (thân/quát). Đàn em gọi đại ca bằng 'anh' + tên/biệt danh."
+
+  # === MẪU: Cha con ===
+  - speaker: "Con"
+    listener: "Cha"
+    relationship_power: "Child-Parent"
+    pronoun_speaker: "con"
+    pronoun_listener: "bố"
+    context: "Gia đình, thân mật"
+
+# === QUY TẮC CHUNG ===
+rules:
+  - "TUYỆT ĐỐI cấm dùng 'anh ấy/cô ấy' lặp đi lặp lại thay cho tên hoặc xưng hô cụ thể."
+  - "Khi 3+ nhân vật trong cùng cảnh: lập bảng xưng hô CHO TỪNG CẶP trước khi dịch."
+  - "Xưng hô CÓ THỂ thay đổi theo context (VD: tức giận → chuyển từ 'anh/em' sang 'tao/mày')."
+  - "Register shift PHẢI nhất quán: nếu nhân vật A chuyển sang 'tao/mày' với B, thì B cũng phải chuyển tương ứng."
+  - "Khi source là tiếng Trung: 你→xưng hô cụ thể, 您→kính ngữ, 我们/咱们→phân biệt inclusion/exclusion."
